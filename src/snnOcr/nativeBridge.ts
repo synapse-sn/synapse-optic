@@ -389,6 +389,10 @@ export class SnnOcrNativeBridge {
         args: [FFIType.ptr, FFIType.u32, FFIType.ptr, FFIType.u32, FFIType.ptr, FFIType.ptr],
         returns: FFIType.i32,
       },
+      snn_ocr_apply_image_filters: {
+        args: [FFIType.ptr, FFIType.u32, FFIType.u32, FFIType.u32, FFIType.ptr],
+        returns: FFIType.i32,
+      },
       snn_ocr_free_string: {
         args: [FFIType.ptr],
         returns: FFIType.void,
@@ -619,6 +623,29 @@ export class SnnOcrNativeBridge {
       width: outW[0],
       height: outH[0],
       pixels: decRc === cap ? pixels : pixels.subarray(0, decRc),
+    };
+  }
+
+  /**
+   * 순수 정수 전처리 비전 필터 파이프라인 적용 (`shadow | unrule | sharpen | sauvola`)
+   */
+  public applyImageFilters(img: RawGrayscaleImage, filterMask: number): RawGrayscaleImage {
+    if (filterMask === 0) return img;
+    const outPixels = new Uint8Array(img.width * img.height);
+    const rc = this.lib.symbols.snn_ocr_apply_image_filters(
+      ptr(img.pixels),
+      img.width,
+      img.height,
+      filterMask >>> 0,
+      ptr(outPixels)
+    ) as number;
+    if (rc !== 0) {
+      throw new Error(`[SnnOcrNativeBridge] 전처리 이미지 필터 적용 실패 (code=${rc})`);
+    }
+    return {
+      width: img.width,
+      height: img.height,
+      pixels: outPixels,
     };
   }
 }

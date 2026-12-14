@@ -5,7 +5,7 @@
  * - 외부 클라우드 API 호출 0회 ($0 비용, 100% 로컬 추론)
  * - ONNX 스레드 피닝(OMP_NUM_THREADS=2) + 독립 OS 자식 프로세스(Bun.spawn 샤딩) 병렬 처리
  */
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { basename, extname, join, resolve } from "node:path";
 import {
@@ -37,16 +37,19 @@ const STATS_OUT_PATH = join(
 const SHARD_TMP_DIR = join(BENCH_DIR, `.tmp_shards_${KOOCR_MODE}${runTag}`);
 
 const LOGICAL_CORES = cpus().length || 8;
+// 16코어 기준 4워커 × 4스레드 (가중치 L3 캐시 경합 최소화 + 최대 스루풋)
 const DEFAULT_WORKERS = Math.max(
   2,
   Math.min(
-    Number(process.env.SYNAPSE_KOOCR_WORKERS ?? 6),
+    Number(process.env.SYNAPSE_KOOCR_WORKERS ?? Math.max(2, Math.floor(LOGICAL_CORES / 4))),
     Math.floor(LOGICAL_CORES * 0.75)
   )
 );
-const THREADS_PER_WORKER = String(
-  Math.max(1, Math.min(2, Math.floor(LOGICAL_CORES / DEFAULT_WORKERS)))
+const THREADS_PER_WORKER_NUM = Math.max(
+  2,
+  Number(process.env.SYNAPSE_KOOCR_THREADS ?? Math.floor(LOGICAL_CORES / DEFAULT_WORKERS))
 );
+const THREADS_PER_WORKER = String(THREADS_PER_WORKER_NUM);
 
 interface ManifestRow {
   readonly idx: number;
@@ -70,11 +73,11 @@ interface ShardPageOutput {
   readonly error?: string;
 }
 
-function loadManifestTasks(sliceFilter?: ReadonlySet<string>): ManifestRow[] {
+function loadManifestTasks(sliceFilter?: ReadonlySet<string>, samplePerSlice?: number): ManifestRow[] {
   if (!existsSync(MANIFEST_PATH)) {
     throw new Error(`공식 manifest.jsonl 파일을 찾을 수 없습니다: ${MANIFEST_PATH}`);
   }
-  const rows = readFileSync(MANIFEST_PATH, "utf-8")
+  let rows = readFileSync(MANIFEST_PATH, "utf-8")
     .split(/\r?\n/)
     .filter((l) => l.trim().length > 0)
     .map((line, idx) => {
@@ -87,20 +90,83 @@ function loadManifestTasks(sliceFilter?: ReadonlySet<string>): ManifestRow[] {
         image: parsed.image,
       };
     });
-  if (!sliceFilter || sliceFilter.size === 0) {
-    return rows;
+  if (sliceFilter && sliceFilter.size > 0) {
+    rows = rows.filter((r) => sliceFilter.has(r.slice) || sliceFilter.has(r.id.split("/")[0]));
   }
-  return rows.filter((r) => sliceFilter.has(r.slice) || sliceFilter.has(r.id.split("/")[0]));
+  if (samplePerSlice && samplePerSlice > 0) {
+    const bySlice = new Map<string, ManifestRow[]>();
+    for (const r of rows) {
+      const arr = bySlice.get(r.slice) ?? [];
+      arr.push(r);
+      bySlice.set(r.slice, arr);
+    }
+    const sampled: ManifestRow[] = [];
+    for (const arr of bySlice.values()) {
+      if (arr.length <= samplePerSlice) {
+        sampled.push(...arr);
+      } else {
+        const step = arr.length / samplePerSlice;
+        for (let k = 0; k < samplePerSlice; k++) {
+          sampled.push(arr[Math.floor(k * step)]);
+        }
+      }
+    }
+    rows = sampled.sort((a, b) => a.idx - b.idx);
+  }
+  return rows;
+}
+
+/**
+ * LPT(Longest Processing Time) 지그재그 균등 분배:
+ * 무거운 이미지(수능/초대형 표)를 파일 크기 내림차순으로 정렬 후 0..W-1, W-1..0 교차 배정하여
+ * 특정 워커의 Tail Latency(뒤처짐)를 방지합니다.
+ */
+function assignTasksBalanced(tasks: readonly ManifestRow[], shardId: number, numShards: number): ManifestRow[] {
+  const sized = tasks.map((t) => {
+    let sz = 0;
+    try {
+      sz = statSync(join(BENCH_DIR, t.image)).size;
+    } catch {
+      sz = 0;
+    }
+    return { task: t, sz };
+  });
+  sized.sort((a, b) => b.sz - a.sz || a.task.idx - b.task.idx);
+  const mine: ManifestRow[] = [];
+  for (let i = 0; i < sized.length; i++) {
+    const round = Math.floor(i / numShards);
+    const col = i % numShards;
+    const owner = round % 2 === 0 ? col : numShards - 1 - col;
+    if (owner === shardId) {
+      mine.push(sized[i].task);
+    }
+  }
+  return mine;
 }
 
 async function runShardWorker(
   shardId: number,
   numShards: number,
   outFile: string,
-  sliceFilter?: ReadonlySet<string>
+  sliceFilter?: ReadonlySet<string>,
+  samplePerSlice?: number
 ): Promise<void> {
-  const allTasks = loadManifestTasks(sliceFilter);
-  const myTasks = allTasks.filter((_, pos) => pos % numShards === shardId);
+  const allTasks = loadManifestTasks(sliceFilter, samplePerSlice);
+  const myTasks = assignTasksBalanced(allTasks, shardId, numShards);
+
+  // 기존 체크포인트(.jsonl)가 있으면 완료된 페이지 자동 스킵 (중단 후 즉시 재개)
+  const doneIds = new Set<string>();
+  if (existsSync(outFile)) {
+    for (const ln of readFileSync(outFile, "utf-8").split(/\r?\n/)) {
+      if (!ln.trim()) continue;
+      try {
+        const prev = JSON.parse(ln) as ShardPageOutput;
+        if (prev && prev.id) doneIds.add(prev.id);
+      } catch {
+        // 손상된 마지막 줄 무시
+      }
+    }
+  }
 
   const defaultPackPath = join(
     import.meta.dir,
@@ -123,27 +189,34 @@ async function runShardWorker(
     KOOCR_MODE === "snn_v2"
       ? new SynapseSnnV2Engine({
           koreanDocumentMode: true,
-          earlyExit: false,
-          maxThreads: 2,
+          earlyExit: process.env.SYNAPSE_KOOCR_EARLY_EXIT === "1",
+          maxThreads: THREADS_PER_WORKER_NUM,
           weightsPath: benchWeights,
+          zeroFp32: true,
           accelBackend:
             (process.env.SYNAPSE_SNN_ACCEL as "auto" | "cuda" | "rocm" | "wgpu" | "cpu") ??
-            "auto",
+            "cpu",
           mdWeightPack: mdPack,
         })
       : null;
 
-  const outputs: ShardPageOutput[] = [];
+  let processed = doneIds.size;
+  if (doneIds.size > 0) {
+    process.stdout.write(`[shard ${shardId}] 체크포인트 재개: ${doneIds.size}/${myTasks.length} 완료분 스킵\n`);
+  }
+
   for (let i = 0; i < myTasks.length; i++) {
     const row = myTasks[i];
+    if (doneIds.has(row.id)) continue;
     const t0 = performance.now();
+    let rec: ShardPageOutput;
     try {
       const imgPath = join(BENCH_DIR, row.image);
       const rawBytes = new Uint8Array(readFileSync(imgPath));
       const res = v2Engine
         ? await v2Engine.recognize(rawBytes)
         : await hybridEngine!.recognizePageHybrid(rawBytes);
-      outputs.push({
+      rec = {
         idx: row.idx,
         id: row.id,
         slice: row.slice,
@@ -155,9 +228,9 @@ async function runShardWorker(
         twoColFixed: res.twoColumnReordered ? 1 : 0,
         snnProbes: res.escalatedCount,
         foreignRemoved: res.foreignRemovedCount,
-      });
+      };
     } catch (err) {
-      outputs.push({
+      rec = {
         idx: row.idx,
         id: row.id,
         slice: row.slice,
@@ -170,18 +243,18 @@ async function runShardWorker(
         snnProbes: 0,
         foreignRemoved: 0,
         error: err instanceof Error ? err.message : String(err),
-      });
+      };
     }
+    appendFileSync(outFile, JSON.stringify(rec) + "\n", "utf-8");
+    processed++;
 
-    if ((i + 1) % 15 === 0 || i + 1 === myTasks.length) {
-      process.stdout.write(`[shard ${shardId}] ${i + 1}/${myTasks.length}\n`);
+    if (processed % 10 === 0 || processed === myTasks.length) {
+      process.stdout.write(`[shard ${shardId}] ${processed}/${myTasks.length}\n`);
     }
   }
-
-  writeFileSync(outFile, JSON.stringify(outputs), "utf-8");
 }
 
-async function runCoordinator(sliceCsv?: string): Promise<void> {
+async function runCoordinator(sliceCsv?: string, samplePerSlice?: number, freshRun?: boolean): Promise<void> {
   const sliceFilter = sliceCsv
     ? new Set(
         sliceCsv
@@ -191,19 +264,23 @@ async function runCoordinator(sliceCsv?: string): Promise<void> {
       )
     : undefined;
   const allManifest = loadManifestTasks();
-  const tasks = loadManifestTasks(sliceFilter);
+  const tasks = loadManifestTasks(sliceFilter, samplePerSlice);
   const total = tasks.length;
 
+  if (freshRun && existsSync(SHARD_TMP_DIR)) {
+    rmSync(SHARD_TMP_DIR, { recursive: true, force: true });
+  }
   mkdirSync(SHARD_TMP_DIR, { recursive: true });
+  const sampleTag = samplePerSlice ? `, sample=${samplePerSlice}/slice` : "";
   process.stdout.write(
-    `[KoOCR-Bench v2 Stage 6 ROCm-Free CPU] 총 ${total}/${allManifest.length}페이지 추론 시작 (processes=${DEFAULT_WORKERS}, threadsPerWorker=${THREADS_PER_WORKER})...\n`
+    `[KoOCR-Bench v2 고속 검증기] 총 ${total}/${allManifest.length}페이지 추론 시작 (workers=${DEFAULT_WORKERS}, threads=${THREADS_PER_WORKER}, LPT균등분배, 자동체크포인트${sampleTag})...\n`
   );
 
   const tStart = performance.now();
   const scriptPath = join(import.meta.dir, "run_official_koocr_hybrid.ts");
 
   const shardPromises = Array.from({ length: DEFAULT_WORKERS }, async (_, shardId) => {
-    const shardOutPath = join(SHARD_TMP_DIR, `shard_${shardId}.json`);
+    const shardOutPath = join(SHARD_TMP_DIR, `shard_${shardId}.jsonl`);
     const spawnArgs = [
       process.execPath,
       "run",
@@ -217,6 +294,9 @@ async function runCoordinator(sliceCsv?: string): Promise<void> {
     ];
     if (sliceCsv) {
       spawnArgs.push("--slices", sliceCsv);
+    }
+    if (samplePerSlice && samplePerSlice > 0) {
+      spawnArgs.push("--sample", String(samplePerSlice));
     }
     const proc = Bun.spawn(spawnArgs, {
         cwd: join(import.meta.dir, ".."),
@@ -235,7 +315,14 @@ async function runCoordinator(sliceCsv?: string): Promise<void> {
     if (exitCode !== 0) {
       throw new Error(`샤드 워커 ${shardId}가 비정상 종료되었습니다 (exit=${exitCode})`);
     }
-    return JSON.parse(readFileSync(shardOutPath, "utf-8")) as ShardPageOutput[];
+    const rows: ShardPageOutput[] = [];
+    if (existsSync(shardOutPath)) {
+      for (const ln of readFileSync(shardOutPath, "utf-8").split(/\r?\n/)) {
+        if (!ln.trim()) continue;
+        rows.push(JSON.parse(ln) as ShardPageOutput);
+      }
+    }
+    return rows;
   });
 
   const shardArrays = await Promise.all(shardPromises);
@@ -256,8 +343,9 @@ async function runCoordinator(sliceCsv?: string): Promise<void> {
   let totalForeignRemoved = 0;
   let sumSingleSec = 0;
 
+  const isPartialRun = Boolean(sliceFilter || (samplePerSlice && samplePerSlice > 0));
   const existingMap = new Map<string, string>();
-  if (sliceFilter && existsSync(PREDS_OUT_PATH)) {
+  if (isPartialRun && existsSync(PREDS_OUT_PATH)) {
     for (const ln of readFileSync(PREDS_OUT_PATH, "utf-8").split(/\r?\n/)) {
       if (!ln.trim()) continue;
       const obj = JSON.parse(ln) as { id: string; text: string };
@@ -277,7 +365,7 @@ async function runCoordinator(sliceCsv?: string): Promise<void> {
     existingMap.set(r.id, r.text);
   }
 
-  const jsonlLines: string[] = sliceFilter
+  const jsonlLines: string[] = isPartialRun
     ? allManifest.map((m) => JSON.stringify({ id: m.id, text: existingMap.get(m.id) ?? "" }))
     : merged.map((r) => JSON.stringify({ id: r.id, text: r.text }));
 
@@ -313,6 +401,12 @@ const slicesFlagIdx = args.indexOf("--slices");
 const sliceCsvArg =
   (slicesFlagIdx >= 0 ? args[slicesFlagIdx + 1] : undefined) ??
   process.env.SYNAPSE_KOOCR_SLICES;
+const sampleFlagIdx = args.indexOf("--sample");
+const rawSample =
+  (sampleFlagIdx >= 0 ? args[sampleFlagIdx + 1] : undefined) ??
+  process.env.SYNAPSE_KOOCR_SAMPLE;
+const samplePerSlice = rawSample ? Number.parseInt(rawSample, 10) : undefined;
+const freshRun = args.includes("--fresh");
 const shardIdxFlag = args.indexOf("--shard-id");
 if (shardIdxFlag >= 0) {
   const shardId = Number(args[shardIdxFlag + 1]);
@@ -326,14 +420,14 @@ if (shardIdxFlag >= 0) {
           .filter(Boolean)
       )
     : undefined;
-  runShardWorker(shardId, numShards, outFile, filterSet).catch((err) => {
+  runShardWorker(shardId, numShards, outFile, filterSet, samplePerSlice).catch((err) => {
     process.stderr.write(
       `[Shard ${shardId} 오류] ${err instanceof Error ? err.stack ?? err.message : String(err)}\n`
     );
     process.exit(1);
   });
 } else {
-  runCoordinator(sliceCsvArg).catch((err) => {
+  runCoordinator(sliceCsvArg, samplePerSlice, freshRun).catch((err) => {
     process.stderr.write(
       `[KoOCR-Bench Hybrid 오류] ${err instanceof Error ? err.stack ?? err.message : String(err)}\n`
     );

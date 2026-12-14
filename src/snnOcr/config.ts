@@ -201,3 +201,68 @@ export const LOCAL_SPECIALIST_CONFIG = {
   HANDWRITING_RESCUE_MIN_ALT_CONF: 0.935,
   HANDWRITING_RESCUE_MIN_GAIN: 0.045,
 } as const;
+
+/** 착탈식 전처리·레이아웃 필터 이름 */
+export type ImageFilterName = "shadow" | "unrule" | "sharpen" | "sauvola" | "no-table";
+
+/** 문서 유형별 필터 프리셋 이름 */
+export type OcrFilterPresetName = "photo" | "hand" | "scan" | "exam" | "table";
+
+/** Rust `snn_ocr_apply_image_filters` 비트마스크 상수 */
+export const IMAGE_FILTER_BITS = {
+  shadow: 1 << 0,
+  unrule: 1 << 1,
+  sharpen: 1 << 2,
+  sauvola: 1 << 3,
+} as const;
+
+/** 문서 유형별 추천 필터 프리셋 */
+export const OCR_FILTER_PRESETS: Readonly<
+  Record<
+    OcrFilterPresetName,
+    {
+      readonly filters: readonly ImageFilterName[];
+      readonly removeHeaderFooter: boolean;
+      readonly description: string;
+    }
+  >
+> = {
+  photo: {
+    filters: ["shadow", "no-table"],
+    removeHeaderFooter: false,
+    description: "스마트폰 실사 촬영본 (그림자·조명 균일화 + 거짓 표 차단)",
+  },
+  hand: {
+    filters: ["shadow", "unrule", "no-table"],
+    removeHeaderFooter: false,
+    description: "노트·메모 손글씨 (그림자·공책 가로줄 제거 + 거짓 표 차단)",
+  },
+  scan: {
+    filters: ["sauvola"],
+    removeHeaderFooter: true,
+    description: "스캔본·팩스·영수증 (적응형 이진화 + 머리글·바닥글 제거)",
+  },
+  exam: {
+    filters: ["sharpen"],
+    removeHeaderFooter: true,
+    description: "수능·시험지 (획 선명화 + 머리글·바닥글 제거)",
+  },
+  table: {
+    filters: ["sharpen"],
+    removeHeaderFooter: false,
+    description: "통계·회계 복합 표 문서 (획 선명화 + 표 격자 보존)",
+  },
+} as const;
+
+/** 필터 이름 배열을 Rust 비트마스크로 변환 */
+export function resolveImageFilterMask(filters?: readonly ImageFilterName[]): number {
+  if (!filters || filters.length === 0) return 0;
+  let mask = 0;
+  for (const name of filters) {
+    if (name === "shadow") mask |= IMAGE_FILTER_BITS.shadow;
+    else if (name === "unrule") mask |= IMAGE_FILTER_BITS.unrule;
+    else if (name === "sharpen") mask |= IMAGE_FILTER_BITS.sharpen;
+    else if (name === "sauvola") mask |= IMAGE_FILTER_BITS.sauvola;
+  }
+  return mask;
+}

@@ -165,3 +165,18 @@ pub const PDFV_WALL_COVERAGE_PCT: i64 = 45; // 셀 경계 실선 인정 최소 �
 pub const PDFV_UNRULED_COL_MIN_WIDTH_Q4: i32 = 1040; // 65.0pt 무선 열 세분화 최소 폭
 pub const PDFV_UNRULED_COL_GUTTER_Q4: i32 = 88; // 5.5pt 무선 열 최소 수직 여백 폭
 pub const PDFV_MAX_PACKET_ITEMS: usize = 65_536; // 신뢰 경계 패킷 아이템 안전 상한
+
+// =========================================================================
+// 순수 정수 전처리 비전 필터 (`image_filters.rs`) 설정 상수
+// =========================================================================
+pub const FILTER_BIT_SHADOW: u32 = 1 << 0; // 그림자·불균일 조명 제거
+pub const FILTER_BIT_UNRULE: u32 = 1 << 1; // 공책 가로줄·얇은 수평선 선택 제거
+pub const FILTER_BIT_SHARPEN: u32 = 1 << 2; // 3x3 정수 언샤프 마스킹 (획 선명화)
+pub const FILTER_BIT_SAUVOLA: u32 = 1 << 3; // 순수 정수 Sauvola 적응형 이진화
+pub const SHADOW_RADIUS_PX: usize = 24; // 국소 배경 추정 윈도우 반경 (49x49)
+pub const UNRULE_DARK_DELTA: u8 = 22; // 공책 가로줄 어두움 판정 편차
+pub const UNRULE_MIN_COVERAGE_PCT: usize = 55; // 가로줄 행 최소 점유율 (%)
+pub const UNRULE_MAX_THICKNESS_PX: usize = 4; // 공책 가로줄 최대 두께 (px)
+pub const SHARPEN_GAIN_Q4: i32 = 12; // 언샤프 마스킹 강도 (Q4: 12/16 = 0.75)
+pub const SAUVOLA_RADIUS_PX: usize = 15; // Sauvola 적응형 이진화 반경 (31x31)
+pub const SAUVOLA_K_Q8: i64 = 56; // Sauvola k 파라미터 (Q8: 56/256 ≈ 0.22)

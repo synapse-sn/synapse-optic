@@ -42,6 +42,9 @@ Synapse Optic은 외부 클라우드 API·GPU VLM·ONNX 런타임 없이 **순�
 | **순수 텍스트(`.txt`)로 저장** | `optic-ocr 공문서.hwp -t` |
 | **저장 위치·파일명 직접 지정** | `optic-ocr 보고서.pdf -o 결과.md` |
 | **폴더 전체(하위 폴더 포함) 일괄 변환** | `optic-ocr 문서폴더 -r -o 결과폴더` |
+| **노트 손글씨 (그림자·공책줄 제거 프리셋)** | `optic-ocr 노트.jpg -P hand` |
+| **스마트폰 실사 문서 (그림자 제거·거짓 표 차단)** | `optic-ocr 사진.jpg -P photo` |
+| **개별 전처리 필터 직접 조합** | `optic-ocr 사진.jpg -F shadow,unrule` |
 | **표준입력(`stdin`) 파이프 처리** | `Get-Content -Raw -Encoding Byte 문서.png \| optic-ocr - -p` |
 
 ---
@@ -69,6 +72,8 @@ Synapse Optic은 외부 클라우드 API·GPU VLM·ONNX 런타임 없이 **순�
 | `--md` | `-md` | 출력 형식을 마크다운으로 지정 (`-f md`, 기본값) |
 | `--format <md\|txt\|json>` | `-f` | 출력 형식 직접 지정 (`markdown`, `text`, `json`도 허용) |
 | `--recursive` | `-r` | 폴더 입력 시 하위 디렉터리까지 재귀 탐색해 일괄 변환 |
+| `--preset <이름>` | `-P` | 문서 유형별 최적 필터 프리셋 (`photo` \| `hand` \| `scan` \| `exam` \| `table`) |
+| `--filter <목록>` | `-F` | 착탈식 순수 정수 필터 조합 (`shadow`, `unrule`, `sharpen`, `sauvola`, `no-table`) |
 | `--quiet` | `-q` | 진행률·메모리·토큰 로그(`stderr`) 숨김 (스크립트/파이프용) |
 | `--version` | `-v` | CLI 버전 출력 |
 | `--help` | `-h` | 명령어 도움말 출력 |

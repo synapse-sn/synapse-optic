@@ -113,6 +113,8 @@ Synapse Optic OCR v${CLI_VERSION} (v6.1 Zero-FP32 · Zero-ONNX · HWP/PDF/오피
   -md, --md           마크다운 형식으로 출력 (-f md, 기본값)
   -f, --format <형식> 출력 형식: md (기본) | txt | json
   -r, --recursive     폴더 입력 시 하위 폴더까지 모두 변환
+  -P, --preset <이름> 문서 프리셋: photo | hand | scan | exam | table
+  -F, --filter <목록> 착탈식 필터: shadow,unrule,sharpen,sauvola,no-table
   -q, --quiet         진행/메모리 로그 숨김 (결과 텍스트만 출력)
   -h, --help          도움말 보기 (-v: 버전)
 
@@ -672,6 +674,8 @@ export async function runCli(): Promise<void> {
       "no-korean": { type: "boolean", default: false },
       "remove-header-footer": { type: "boolean", default: false },
       clean: { type: "boolean", short: "c", default: false },
+      preset: { type: "string", short: "P" },
+      filter: { type: "string", short: "F" },
       "no-html-tables": { type: "boolean", default: false },
       "borderless-tables": { type: "boolean", default: false },
       rpi: { type: "boolean", default: false },
@@ -720,6 +724,7 @@ export async function runCli(): Promise<void> {
 
   const {
     LOCAL_SPECIALIST_CONFIG,
+    OCR_FILTER_PRESETS,
     SNN_OCR_CONFIG,
     SynapseSnnOcrEngine,
   } = await import("./src/snnOcr");
@@ -777,8 +782,38 @@ export async function runCli(): Promise<void> {
     process.exit(1);
   }
 
+  const validFilters = new Set(["shadow", "unrule", "sharpen", "sauvola", "no-table"]);
+  const activeFilters: Array<"shadow" | "unrule" | "sharpen" | "sauvola" | "no-table"> = [];
+  let presetRemoveHeaderFooter = false;
+
+  if (values.preset) {
+    const presetKey = values.preset.trim().toLowerCase() as keyof typeof OCR_FILTER_PRESETS;
+    const presetSpec = OCR_FILTER_PRESETS[presetKey];
+    if (!presetSpec) {
+      console.error(
+        `오류: 지원하지 않는 프리셋입니다: ${values.preset} (photo | hand | scan | exam | table)`
+      );
+      process.exit(1);
+    }
+    activeFilters.push(...presetSpec.filters);
+    presetRemoveHeaderFooter = presetSpec.removeHeaderFooter;
+  }
+
+  if (values.filter) {
+    for (const token of values.filter.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)) {
+      if (!validFilters.has(token)) {
+        console.error(
+          `오류: 지원하지 않는 필터입니다: ${token} (shadow | unrule | sharpen | sauvola | no-table)`
+        );
+        process.exit(1);
+      }
+      const typed = token as "shadow" | "unrule" | "sharpen" | "sauvola" | "no-table";
+      if (!activeFilters.includes(typed)) activeFilters.push(typed);
+    }
+  }
+
   const removeHeaderFooter =
-    Boolean(values["remove-header-footer"] || values.clean) ||
+    Boolean(values["remove-header-footer"] || values.clean || presetRemoveHeaderFooter) ||
     mdPack?.layoutProfile.remove_header_footer === true;
 
   const log = (msg: string) => {
@@ -879,6 +914,7 @@ export async function runCli(): Promise<void> {
           maxThreads,
           maxLongEdgePx: rpiProfile ? 1680 : 0,
           accelBackend,
+          imageFilters: activeFilters.length > 0 ? activeFilters : undefined,
           mdWeightPack: mdPack,
         })
       : null;

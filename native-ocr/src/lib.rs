@@ -6,6 +6,7 @@
 pub mod column_splitter;
 pub mod config;
 pub mod dewarp_grid;
+pub mod image_filters;
 pub mod jamo_automata;
 pub mod pdf_vector_table;
 pub mod retina_inkcoder;
@@ -1807,6 +1808,34 @@ pub unsafe extern "C" fn snn_ocr_decode_image_to_gray(
         *out_h = h;
     }
     needed as i32
+}
+
+/// 순수 정수 전처리 비전 필터 파이프라인 적용 (`shadow | unrule | sharpen | sauvola`, C ABI)
+///
+/// # Safety
+/// `pixels`와 `out_buf`는 각각 `width * height` 바이트 이상의 유효한 버퍼여야 합니다.
+#[no_mangle]
+pub unsafe extern "C" fn snn_ocr_apply_image_filters(
+    pixels: *const u8,
+    width: u32,
+    height: u32,
+    filter_mask: u32,
+    out_buf: *mut u8,
+) -> i32 {
+    if pixels.is_null() || out_buf.is_null() || width == 0 || height == 0 {
+        return -1;
+    }
+    let w = width as usize;
+    let h = height as usize;
+    let total = w.saturating_mul(h);
+    if w > MAX_IMAGE_DIM || h > MAX_IMAGE_DIM || total > MAX_IMAGE_PIXELS {
+        return -2;
+    }
+    let src = unsafe { slice::from_raw_parts(pixels, total) };
+    let filtered = image_filters::apply_filter_pipeline(src, w, h, filter_mask);
+    let dst = unsafe { slice::from_raw_parts_mut(out_buf, total) };
+    dst.copy_from_slice(&filtered);
+    0
 }
 
 /// C ABI가 할당한 JSON 문자열 포인터를 안전하게 해제

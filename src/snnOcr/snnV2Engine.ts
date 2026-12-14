@@ -8,7 +8,12 @@
  *    Q12 Cortex 리스코어링 + 한국어 시험지/자모 복원 + Markdown 가중치 팩(`.weights.md`) 보정
  */
 import { existsSync } from "node:fs";
-import { SNN_OCR_CONFIG, LOCAL_SPECIALIST_CONFIG } from "./config";
+import {
+  SNN_OCR_CONFIG,
+  LOCAL_SPECIALIST_CONFIG,
+  resolveImageFilterMask,
+  type ImageFilterName,
+} from "./config";
 import { applyForeignScriptGuard } from "./foreignScriptGuard";
 import { restoreBorderlessPdfTables } from "./borderlessTableRefiner";
 import { serializeTableToHtml } from "./htmlTableSerializer";
@@ -70,6 +75,8 @@ export interface SnnV2EngineOptions {
   readonly accelBackend?: AccelBackendPreference;
   /** 분리형 가속기 네이티브 라이브러리(.dll/.so) 경로 직접 지정 */
   readonly accelLibraryPath?: string;
+  /** 착탈식 전처리·레이아웃 필터 목록 (`shadow`, `unrule`, `sharpen`, `sauvola`, `no-table`) */
+  readonly imageFilters?: readonly ImageFilterName[];
   readonly mdWeightPack?: MarkdownWeightPack | null;
 }
 
@@ -183,6 +190,8 @@ export class SynapseSnnV2Engine {
   private readonly maxThreads: number;
   private readonly maxLongEdgePx: number;
   private readonly accelBackend: AccelBackendPreference;
+  private readonly imageFilterMask: number;
+  private readonly disableTables: boolean;
   private readonly mdPack: MarkdownWeightPack | null;
 
   constructor(private readonly options: SnnV2EngineOptions = {}) {
@@ -198,6 +207,8 @@ export class SynapseSnnV2Engine {
     this.maxThreads = options.maxThreads ?? 0;
     this.maxLongEdgePx = options.maxLongEdgePx ?? 0;
     this.accelBackend = options.accelBackend ?? "auto";
+    this.imageFilterMask = resolveImageFilterMask(options.imageFilters);
+    this.disableTables = Boolean(options.imageFilters?.includes("no-table"));
     // RPi 3B+/단독 저전력 CPU 모드에서는 T=2 조기 종료를 기본 활성화하고, 메가배치 가속 모드에서는 재시도 오버헤드가 없는 원패스 T=4를 기본 사용
     this.earlyExit =
       options.earlyExit ?? (this.accelBackend === "cpu" || this.maxLongEdgePx > 0);
@@ -445,6 +456,15 @@ export class SynapseSnnV2Engine {
         ? this.limitLongEdgeIfNeeded(gray)
         : this.upscaleLowDpiIfNeeded(gray);
 
+    // 0.5) 착탈식 순수 정수 전처리 비전 필터 적용 (`shadow | unrule | sharpen | sauvola`)
+    if (this.imageFilterMask !== 0) {
+      try {
+        working = bridge.applyImageFilters(working, this.imageFilterMask);
+      } catch {
+        // 구버전 DLL 등에서는 원본 유지
+      }
+    }
+
     // 1) 곡면 촬영본 평탄화 (평면 스캔은 1~2ms 내 자동 스킵)
     if (this.enableDewarp) {
       try {
@@ -486,8 +506,23 @@ export class SynapseSnnV2Engine {
               earlyExit: this.earlyExit,
               maxThreads: this.maxThreads,
             });
-      const tablesHtml: string[] = nativeRes.tables.map((tbl) =>
-        serializeTableToHtml(
+      const tablesHtml: string[] = nativeRes.tables.map((tbl) => {
+        if (this.disableTables) {
+          // `no-table` 필터: 거짓 표 오검출 방지를 위해 셀 텍스트만 읽기 순서대로 평문 추출
+          const byRow = new Map<number, string[]>();
+          for (const cell of tbl.cells) {
+            const t = (cell.text ?? "").trim();
+            if (!t) continue;
+            const arr = byRow.get(cell.row) ?? [];
+            arr.push(t);
+            byRow.set(cell.row, arr);
+          }
+          return Array.from(byRow.entries())
+            .sort((a, b) => a[0] - b[0])
+            .map(([, cols]) => cols.join(" "))
+            .join("\n");
+        }
+        return serializeTableToHtml(
           {
             rows: tbl.rows,
             cols: tbl.cols,
@@ -503,8 +538,8 @@ export class SynapseSnnV2Engine {
             })),
           },
           { border: SNN_OCR_CONFIG.DEFAULT_HTML_TABLE_BORDER }
-        )
-      );
+        );
+      });
 
       const blocks: SnnOcrBlockResult[] = [];
       const chunks: string[] = [];
