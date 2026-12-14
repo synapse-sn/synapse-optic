@@ -1,0 +1,177 @@
+{
+  "backend": "AMD Radeon RX 9060 XT (rocm)",
+  "selectedAccelerator": "rocm",
+  "vendor": "AMD",
+  "onnxLoaded": false,
+  "vramResidentDataset": false,
+  "bf16AmpEnabled": false,
+  "deviceType": "cuda",
+  "rocmRequired": false,
+  "profile": "v3_stage_b",
+  "torchVersion": "2.9.1+rocmsdk20260116",
+  "hipVersion": "7.2.26024-f6f897bd3d",
+  "cudaVersion": null,
+  "trainLines": 28000,
+  "valLines": 1000,
+  "totalTrainingSec": 2533.28,
+  "peakVramMb": 7215.5,
+  "weightsFile": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v3.snnbin",
+  "weightsSizeMb": 20.26,
+  "stageAQcfsVal": {
+    "mode": "qcfs",
+    "samples": 1000,
+    "cer": 0.80885,
+    "accuracyOneMinusCer": 0.19115,
+    "exactLineMatchRate": 0.003,
+    "meanFiringRate": 0.0,
+    "spikeSparsity": null
+  },
+  "finalSnnVal": {
+    "mode": "snn",
+    "samples": 1000,
+    "cer": 0.05094,
+    "accuracyOneMinusCer": 0.94906,
+    "exactLineMatchRate": 0.617,
+    "meanFiringRate": 0.241,
+    "spikeSparsity": 0.759
+  },
+  "rustHeldOutVal": {
+    "samples": 1000,
+    "cer": 0.05576,
+    "accuracyOneMinusCer": 0.94424,
+    "exactLineMatchRate": 0.576,
+    "meanFiringRate": 0.2152,
+    "spikeSparsity": 0.7848,
+    "avgLineLatencyMs": 150.26,
+    "byBucket": {
+      "64": {
+        "samples": 44,
+        "accuracyOneMinusCer": 0.92,
+        "exactLineMatchRate": 0.8864
+      },
+      "128": {
+        "samples": 150,
+        "accuracyOneMinusCer": 0.91746,
+        "exactLineMatchRate": 0.72
+      },
+      "192": {
+        "samples": 159,
+        "accuracyOneMinusCer": 0.89362,
+        "exactLineMatchRate": 0.478
+      },
+      "256": {
+        "samples": 176,
+        "accuracyOneMinusCer": 0.91086,
+        "exactLineMatchRate": 0.4489
+      },
+      "320": {
+        "samples": 213,
+        "accuracyOneMinusCer": 0.96604,
+        "exactLineMatchRate": 0.6479
+      },
+      "384": {
+        "samples": 157,
+        "accuracyOneMinusCer": 0.97463,
+        "exactLineMatchRate": 0.7134
+      },
+      "512": {
+        "samples": 101,
+        "accuracyOneMinusCer": 0.95479,
+        "exactLineMatchRate": 0.2376
+      }
+    }
+  },
+  "pythonRustParity": {
+    "mode": "folded_snnbin_plus_heldout_600",
+    "checkedSamples": 10,
+    "exactFloatMatches": 9,
+    "textParityMatches": 10,
+    "meanCosineSimilarity": 0.999993,
+    "medianMaxLogitDiff": 1.8e-05,
+    "maxLogitDiff": 1.021544,
+    "accuracyParityDelta": 0.00482,
+    "passed": true,
+    "previews": [
+      {
+        "bucketWidth": 64,
+        "gt": "구분",
+        "python": "구분",
+        "rust": "구분",
+        "maxLogitDiff": 1.9e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 64,
+        "gt": "단가",
+        "python": "단가",
+        "rust": "단가",
+        "maxLogitDiff": 1.5e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 128,
+        "gt": "32.55%",
+        "python": "32.55%",
+        "rust": "32.55%",
+        "maxLogitDiff": 1.7e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 128,
+        "gt": "합계를 환율 완료되었다.",
+        "python": "함계를 환율 완료되었다.",
+        "rust": "함계를 환율 완료되었다.",
+        "maxLogitDiff": 1.6e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 192,
+        "gt": "쐬+횕j쮳㎠츲&+섅버",
+        "python": "씨+횕j쮳on츖&섅버",
+        "rust": "씨+횕j쮳on츖&섅버",
+        "maxLogitDiff": 1.5e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 192,
+        "gt": "만난 친구와 산책로를 걸으며",
+        "python": "만난 친구와 산책로를 걸으믜",
+        "rust": "만난 친구와 산책로를 걸으믜",
+        "maxLogitDiff": 1.7e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 256,
+        "gt": "2. 암호화및 고용안정에서 중요하다",
+        "python": "2. 암호화및 고용안정에서 중요하다",
+        "rust": "2. 암호화및 고용안정에서 중요하다",
+        "maxLogitDiff": 1.9e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 256,
+        "gt": "오늘 수업 시간에 배운 역사 기록과",
+        "python": "오늘 수업 시란에 배운 역사기록과",
+        "rust": "오늘 수업 시란에 배운 역사기록과",
+        "maxLogitDiff": 1.9e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 320,
+        "gt": "[0074] 산업통상자원부 cm 196%",
+        "python": "[0074] 산업통상자원부 cm 196%",
+        "rust": "[0074] 산업통상자원부 cm 196%",
+        "maxLogitDiff": 1.021544,
+        "cosineSimilarity": 0.999931
+      },
+      {
+        "bucketWidth": 320,
+        "gt": "나. 신규채용으로 효율의 개선한다.",
+        "python": "나. 신규채용으로 호율의 개선한다.",
+        "rust": "나. 신규채용으로 호율의 개선한다.",
+        "maxLogitDiff": 1.9e-05,
+        "cosineSimilarity": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "benchmark": "ONTHEIT/KDoc-OCRBench-V2",
+  "candidate": "synapse-snn-v4-borderless",
+  "mode": "snn-v2",
+  "weights": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v4_moe.snnbin",
+  "borderlessTables": true,
+  "forceRaster": false,
+  "textLayerDocuments": 718,
+  "rasterOcrDocuments": 131,
+  "rocmRequired": false,
+  "totalDocuments": 849,
+  "errorCount": 0,
+  "wallClockSec": 193.35,
+  "secPerDoc": 0.2277,
+  "outputDir": "C:\\Users\\minse\\.gemini\\antigravity\\scratch\\KDoc-OCRBench-V2\\synapse-snn-v4-borderless"
+}

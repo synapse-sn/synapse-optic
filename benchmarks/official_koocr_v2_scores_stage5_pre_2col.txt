@@ -1,0 +1,13 @@
+﻿tier=full
+accounting_table SynapseHybrid n=  87 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.9197 form 0.9990 content 0.9983 teds 0.9986 teds_s 0.9982 grid_exact 0.9425
+drug_label     SynapseHybrid n=  80 missing=0 bbox 0.0000 foreign 0.0000 cer 0.0711 order 0.9867
+gwanbo_table   SynapseHybrid n=  81 missing=0 bbox 0.0000 foreign 0.0000 order 0.9505 cer 0.0513
+handwritten_owner20 SynapseHybrid n=  18 missing=0 bbox 0.0000 foreign 0.0000 order 1.0000 cer 0.0814
+handwritten_rw11 SynapseHybrid n=  90 missing=0 bbox 0.0000 foreign 0.0000 cer 0.0757 order 0.9778
+kdi_headings   SynapseHybrid n= 158 missing=0 bbox 0.0000 foreign 0.0000 order 0.9727 cer 0.0175 heading_recall 0.9304
+kostat_wide    SynapseHybrid n=  80 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.7685 form 0.9216 content 0.9255 teds 0.9236 teds_s 0.8076 grid_exact 0.1125
+medical_form_synth SynapseHybrid n=  47 missing=0 bbox 0.0000 foreign 0.0000 order 1.0000 cer 0.0127
+patent_exp     SynapseHybrid n=  85 missing=0 bbox 0.0000 foreign 0.0000 order 0.9920 cer 0.0217
+suneung2026    SynapseHybrid n= 580 missing=0 bbox 0.0000 foreign 0.0000 order 0.8569 cer 0.2920 mark_keep 0.9513
+tables         SynapseHybrid n=  86 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.6927 form 0.8625 content 0.8449 teds 0.8537 teds_s 0.7421 grid_exact 0.2209
+user_real      SynapseHybrid n=  58 missing=0 bbox 0.0000 foreign 0.0000 order 0.8547 cer 0.2922

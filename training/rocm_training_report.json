@@ -1,0 +1,168 @@
+{
+  "gpu": "AMD Radeon RX 9060 XT",
+  "torchVersion": "2.9.1+rocmsdk20260116",
+  "hipVersion": "7.2.26024-f6f897bd3d",
+  "trainLines": 56000,
+  "valLines": 900,
+  "totalTrainingSec": 20704.07,
+  "peakVramMb": 6491.1,
+  "weightsFile": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v1.snnbin",
+  "weightsSizeMb": 20.178,
+  "stageAQcfsVal": {
+    "mode": "qcfs",
+    "samples": 900,
+    "cer": 0.02452,
+    "accuracyOneMinusCer": 0.97548,
+    "exactLineMatchRate": 0.8478,
+    "meanFiringRate": 0.0,
+    "spikeSparsity": null
+  },
+  "finalSnnVal": {
+    "mode": "snn",
+    "samples": 900,
+    "cer": 0.0352,
+    "accuracyOneMinusCer": 0.9648,
+    "exactLineMatchRate": 0.79,
+    "meanFiringRate": 0.2567,
+    "spikeSparsity": 0.7433
+  },
+  "rustHeldOutVal": {
+    "samples": 900,
+    "cer": 0.03953,
+    "accuracyOneMinusCer": 0.96047,
+    "exactLineMatchRate": 0.7522,
+    "meanFiringRate": 0.2251,
+    "spikeSparsity": 0.7749,
+    "avgLineLatencyMs": 108.83,
+    "byBucket": {
+      "64": {
+        "samples": 34,
+        "accuracyOneMinusCer": 0.86869,
+        "exactLineMatchRate": 0.7941
+      },
+      "128": {
+        "samples": 126,
+        "accuracyOneMinusCer": 0.90712,
+        "exactLineMatchRate": 0.8175
+      },
+      "192": {
+        "samples": 142,
+        "accuracyOneMinusCer": 0.85611,
+        "exactLineMatchRate": 0.493
+      },
+      "256": {
+        "samples": 146,
+        "accuracyOneMinusCer": 0.95811,
+        "exactLineMatchRate": 0.7671
+      },
+      "320": {
+        "samples": 219,
+        "accuracyOneMinusCer": 0.98866,
+        "exactLineMatchRate": 0.9041
+      },
+      "384": {
+        "samples": 149,
+        "accuracyOneMinusCer": 0.98921,
+        "exactLineMatchRate": 0.8859
+      },
+      "512": {
+        "samples": 84,
+        "accuracyOneMinusCer": 0.97248,
+        "exactLineMatchRate": 0.4167
+      }
+    }
+  },
+  "pythonRustParity": {
+    "mode": "folded_snnbin_plus_heldout_600",
+    "checkedSamples": 10,
+    "exactFloatMatches": 3,
+    "textParityMatches": 7,
+    "meanCosineSimilarity": 0.998208,
+    "medianMaxLogitDiff": 1.983741,
+    "maxLogitDiff": 4.627491,
+    "accuracyParityDelta": 0.00433,
+    "passed": true,
+    "previews": [
+      {
+        "bucketWidth": 64,
+        "gt": "소유자",
+        "python": "소부자",
+        "rust": "소부자",
+        "maxLogitDiff": 1.4e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 64,
+        "gt": "총계",
+        "python": "총계",
+        "rust": "총계",
+        "maxLogitDiff": 1.5e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 128,
+        "gt": "비고의 목표 한다.",
+        "python": "비고의 목표 한다.",
+        "rust": "비고의 목표 한다.",
+        "maxLogitDiff": 1.073352,
+        "cosineSimilarity": 0.99974
+      },
+      {
+        "bucketWidth": 128,
+        "gt": "쐬+횕j쮳㎡8쏘섅버",
+        "python": "쁴,회ㅟㄺ쪛까B쏘샜봬",
+        "rust": "쁴ㅘ,훠ㅟㄺ쪛까ㄹ쏘샜뷔",
+        "maxLogitDiff": 2.499773,
+        "cosineSimilarity": 0.997267
+      },
+      {
+        "bucketWidth": 192,
+        "gt": "2015년 6월 20일 물가지수 기록",
+        "python": "2015년 6월 20일 물가지수 기록",
+        "rust": "2015년 6월 20일 울가지수 기록",
+        "maxLogitDiff": 3.56294,
+        "cosineSimilarity": 0.996093
+      },
+      {
+        "bucketWidth": 192,
+        "gt": "④ ㉢, ⓔ  ① 소유자",
+        "python": "④ ㉢⑤, ⓔ  ① 소유자",
+        "rust": "④ ㉢, ⓔ  ① 소유자",
+        "maxLogitDiff": 4.12911,
+        "cosineSimilarity": 0.996408
+      },
+      {
+        "bucketWidth": 256,
+        "gt": "[0189] 설명 Serum 26㎎",
+        "python": "[0189] 설명 Serum 26㎎",
+        "rust": "[0189] 설명 Serum 26㎎",
+        "maxLogitDiff": 1.7e-05,
+        "cosineSimilarity": 1.0
+      },
+      {
+        "bucketWidth": 256,
+        "gt": "③ ㉢, ⓔ  ② 전라북도",
+        "python": "③ ㉢, ⓔ  ② 전라북도",
+        "rust": "③ ㉢, ⓔ  ② 전라북도",
+        "maxLogitDiff": 1.46771,
+        "cosineSimilarity": 0.999862
+      },
+      {
+        "bucketWidth": 320,
+        "gt": "제조번호은 해설에서 달성했다",
+        "python": "제조번호은 해설에서 달성했다",
+        "rust": "제조번호은 해설에서 달성했다",
+        "maxLogitDiff": 4.373702,
+        "cosineSimilarity": 0.996918
+      },
+      {
+        "bucketWidth": 320,
+        "gt": "[0062] 설비투자 API 141℃",
+        "python": "[0062] 설비투자 API 141℃",
+        "rust": "[0062] 설비투자 API 141℃",
+        "maxLogitDiff": 4.627491,
+        "cosineSimilarity": 0.995789
+      }
+    ]
+  }
+}

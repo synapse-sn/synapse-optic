@@ -1,0 +1,164 @@
+{
+  "version": "Synapse SNN-OCR v5 Zero-FP32",
+  "timestamp": "2026-12-06T13:58:53.398Z",
+  "det2dV5": {
+    "valF1Before": 0.2391,
+    "valF1After": 0.8162,
+    "savedBytes": 0
+  },
+  "zeroMasterWeightGuarantee": {
+    "fp32MasterBytes": 0,
+    "bf16MasterBytes": 0,
+    "i16MasterBytes": 0,
+    "fp32InferenceWeightBytes": 0,
+    "savedModelBytes": 20628356,
+    "weightsPath": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v5_moe_int8.snnbin"
+  },
+  "beforeEvolution": {
+    "routedOneMinusCer": 0.90773,
+    "oracleOneMinusCer": 0.90669,
+    "byDomain": {
+      "print": 0.98794,
+      "table": 0.9932,
+      "handwriting": 0.73295,
+      "exam": 0.98102
+    }
+  },
+  "afterEvolution": {
+    "routedOneMinusCer": 0.90789,
+    "oracleOneMinusCer": 0.90691,
+    "routerValAccuracy": 0.91905,
+    "byDomain": {
+      "print": 0.98782,
+      "table": 0.99342,
+      "handwriting": 0.73346,
+      "exam": 0.98102
+    },
+    "expertHistogram": [
+      490,
+      475,
+      423,
+      502
+    ]
+  },
+  "totalWallSec": 1008.95,
+  "epochLogs": [
+    {
+      "domain": "handwriting",
+      "epoch": 1,
+      "sec": 32.08,
+      "flips": 244,
+      "overallOneMinusCer": 0.90776,
+      "domainAcc": 0.73305,
+      "improved": true
+    },
+    {
+      "domain": "handwriting",
+      "epoch": 2,
+      "sec": 36.34,
+      "flips": 11758,
+      "overallOneMinusCer": 0.90742,
+      "domainAcc": 0.73203,
+      "improved": false
+    },
+    {
+      "domain": "handwriting",
+      "epoch": 3,
+      "sec": 35.43,
+      "flips": 8887,
+      "overallOneMinusCer": 0.90786,
+      "domainAcc": 0.73346,
+      "improved": true
+    },
+    {
+      "domain": "handwriting",
+      "epoch": 4,
+      "sec": 36.03,
+      "flips": 22096,
+      "overallOneMinusCer": 0.90688,
+      "domainAcc": 0.7303,
+      "improved": false
+    },
+    {
+      "domain": "handwriting",
+      "epoch": 5,
+      "sec": 35.85,
+      "flips": 22183,
+      "overallOneMinusCer": 0.90723,
+      "domainAcc": 0.73142,
+      "improved": false
+    },
+    {
+      "domain": "handwriting",
+      "epoch": 6,
+      "sec": 36.9,
+      "flips": 22319,
+      "overallOneMinusCer": 0.90682,
+      "domainAcc": 0.7301,
+      "improved": false
+    },
+    {
+      "domain": "exam",
+      "epoch": 1,
+      "sec": 31.59,
+      "flips": 189,
+      "overallOneMinusCer": 0.90786,
+      "domainAcc": 0.98102,
+      "improved": true
+    },
+    {
+      "domain": "exam",
+      "epoch": 2,
+      "sec": 33.65,
+      "flips": 3917,
+      "overallOneMinusCer": 0.90773,
+      "domainAcc": 0.98091,
+      "improved": false
+    },
+    {
+      "domain": "exam",
+      "epoch": 3,
+      "sec": 35.19,
+      "flips": 2635,
+      "overallOneMinusCer": 0.9078,
+      "domainAcc": 0.98102,
+      "improved": false
+    },
+    {
+      "domain": "print",
+      "epoch": 1,
+      "sec": 30.93,
+      "flips": 122,
+      "overallOneMinusCer": 0.90783,
+      "domainAcc": 0.98769,
+      "improved": false
+    },
+    {
+      "domain": "print",
+      "epoch": 2,
+      "sec": 34.13,
+      "flips": 2651,
+      "overallOneMinusCer": 0.9078,
+      "domainAcc": 0.98769,
+      "improved": false
+    },
+    {
+      "domain": "table",
+      "epoch": 1,
+      "sec": 31.18,
+      "flips": 122,
+      "overallOneMinusCer": 0.90786,
+      "domainAcc": 0.9932,
+      "improved": true
+    },
+    {
+      "domain": "table",
+      "epoch": 2,
+      "sec": 32.56,
+      "flips": 2296,
+      "overallOneMinusCer": 0.90789,
+      "domainAcc": 0.99342,
+      "improved": true
+    }
+  ]
+}

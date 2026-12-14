@@ -1,0 +1,11 @@
+{
+  "benchmark": "ONTHEIT/KDoc-OCRBench-V2",
+  "candidate": "synapse-snn-v3",
+  "mode": "snn-v2",
+  "rocmRequired": false,
+  "totalDocuments": 849,
+  "errorCount": 0,
+  "wallClockSec": 246.7,
+  "secPerDoc": 0.2906,
+  "outputDir": "C:\\Users\\minse\\.gemini\\antigravity\\scratch\\KDoc-OCRBench-V2\\synapse-snn-v3"
+}

@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "version": "v6.1-real-handwriting-exam",
+  "weightsPath": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v6_moe_int8.snnbin",
+  "weightsBytes": 71492612,
+  "weightsMiB": 68.18,
+  "fp32WeightBytes": 0,
+  "aihubRealTrain": 4685,
+  "aihubRealVal": 424,
+  "initAihubPytorchVal": {
+    "overall1MinusCer": 0.18958,
+    "print": 1.0,
+    "table": 1.0,
+    "handwriting": 0.18958,
+    "exam": 1.0
+  },
+  "v61RustBaseVal": {
+    "overall1MinusCer": 0.92157,
+    "routerAcc": 0.85344,
+    "print": 0.98581,
+    "table": 0.99364,
+    "handwriting": 0.78245,
+    "exam": 0.97763
+  },
+  "v61RustAihubRealVal": {
+    "overall1MinusCer": 0.62935,
+    "routerAcc": 0.99057,
+    "print": 1.0,
+    "table": 1.0,
+    "handwriting": 0.62935,
+    "exam": 1.0
+  },
+  "routerTrainAcc": 0.85593,
+  "logs": [
+    {
+      "phase": "RealHW-snn",
+      "epoch": 1,
+      "qat": false,
+      "pool": 5485,
+      "meanLoss": 1.1097,
+      "aihubRealVal": 0.54796,
+      "sec": 1240.6
+    },
+    {
+      "phase": "RealHW-snn",
+      "epoch": 2,
+      "qat": true,
+      "pool": 3000,
+      "meanLoss": 1.0613,
+      "aihubRealVal": 0.57328,
+      "sec": 705.7
+    },
+    {
+      "phase": "ExamMathReal",
+      "epoch": 1,
+      "qat": false,
+      "meanLoss": 0.1866,
+      "examVal": 0.97625,
+      "bestExamVal": 0.97625,
+      "sec": 380.7
+    },
+    {
+      "phase": "ExamMathReal",
+      "epoch": 2,
+      "qat": true,
+      "meanLoss": 0.2135,
+      "examVal": 0.98049,
+      "bestExamVal": 0.98049,
+      "sec": 191.8
+    }
+  ],
+  "wallClockSec": 3159.48
+}

@@ -1,0 +1,17 @@
+[package]
+name = "synapse_snn_accel"
+version = "0.1.0"
+edition = "2021"
+description = "Synapse Optic 분리형 GPU 자동 인식(CUDA/ROCm HIP/CPU SIMD) 멀티라인 메가배치 가속기"
+
+[lib]
+name = "synapse_snn_accel"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+synapse_snn_ocr = { path = "../native-ocr" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

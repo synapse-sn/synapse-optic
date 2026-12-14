@@ -1,0 +1,86 @@
+{
+  "suite": "Synapse Zero-ONNX Hardware Accelerator Mega-Batch Benchmark",
+  "onnxLoaded": false,
+  "allPagesVerifiedZeroOnnx": true,
+  "hardwareProbe": {
+    "ok": true,
+    "onnxLoaded": false,
+    "acceleratorLibLoaded": true,
+    "acceleratorLibPath": "D:\\synapse\\optic\\native-accel\\target\\release\\synapse_snn_accel.dll",
+    "selectedBackend": "rocm",
+    "deviceName": "AMD Radeon RX 9060 XT",
+    "vendor": "AMD",
+    "simdIsa": "x86_64-avx512",
+    "cudaAvailable": false,
+    "cudaDeviceName": "",
+    "cudaRtcReady": false,
+    "rocmAvailable": true,
+    "rocmDeviceName": "AMD Radeon RX 9060 XT",
+    "rocmRtcReady": true,
+    "webgpuAvailable": false,
+    "vramTotalMb": 16304,
+    "runtimeLibPath": "C:\\Users\\minse\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\_rocm_sdk_core\\bin\\amdhip64_7.dll",
+    "fallbackReason": null
+  },
+  "dataset": {
+    "pages": 25,
+    "extractedLinesAndCells": 326
+  },
+  "lineInferenceComparison": {
+    "sequentialSingleFfi": {
+      "totalMs": 29860.48,
+      "perLineMs": 91.597,
+      "linesPerSec": 10.9
+    },
+    "cpuSimdMegaBatchT4": {
+      "backend": "cpu_simd",
+      "totalMs": 4759.74,
+      "perLineMs": 14.6,
+      "linesPerSec": 68.5,
+      "speedupVsSequential": 6.27,
+      "exactMatchRateVsSequential": 1
+    },
+    "cpuSimdMegaBatchEarlyExit": {
+      "backend": "cpu_simd",
+      "totalMs": 6871.47,
+      "perLineMs": 21.078,
+      "linesPerSec": 47.4,
+      "speedupVsSequential": 4.35
+    },
+    "gpuAutoMegaBatchT4": {
+      "backend": "rocm",
+      "deviceName": "AMD Radeon RX 9060 XT",
+      "gpuDispatched": true,
+      "totalMs": 4768.57,
+      "perLineMs": 14.628,
+      "linesPerSec": 68.4,
+      "speedupVsSequential": 6.26,
+      "exactMatchRateVsCpuT4": 1
+    },
+    "gpuAutoMegaBatchEarlyExit": {
+      "backend": "rocm",
+      "deviceName": "AMD Radeon RX 9060 XT",
+      "gpuDispatched": true,
+      "totalMs": 6662.96,
+      "perLineMs": 20.439,
+      "linesPerSec": 48.9,
+      "speedupVsSequential": 4.48
+    }
+  },
+  "endToEnd25PagesComparison": {
+    "legacySequentialPageEngine": {
+      "totalMs": 18613.72,
+      "msPerPage": 744.55,
+      "pagesPerSec": 1.34
+    },
+    "zeroOnnxAcceleratedSnnV2": {
+      "backend": "rocm",
+      "deviceName": "AMD Radeon RX 9060 XT",
+      "gpuDispatchedPages": 25,
+      "totalMs": 14501.7,
+      "msPerPage": 580.07,
+      "pagesPerSec": 1.72,
+      "speedupVsLegacyPages": 1.28
+    }
+  }
+}

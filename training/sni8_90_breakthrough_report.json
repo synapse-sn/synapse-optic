@@ -1,0 +1,137 @@
+{
+  "timestamp": "2026-12-04T10:52:20.824Z",
+  "zeroMasterWeightGuarantee": {
+    "fp32MasterBytes": 0,
+    "bf16MasterBytes": 0,
+    "i16MasterBytes": 0,
+    "fp32InferenceWeightBytes": 0,
+    "counterMemoryBytes": 1827164,
+    "savedModelBytes": 20628356
+  },
+  "beforeTraining": {
+    "routedOneMinusCer": 0.90691,
+    "oracleOneMinusCer": 0.90569,
+    "byDomain": {
+      "print": 0.98807,
+      "table": 0.99342,
+      "handwriting": 0.7301,
+      "exam": 0.98102
+    }
+  },
+  "afterTraining": {
+    "routedOneMinusCer": 0.90726,
+    "oracleOneMinusCer": 0.90616,
+    "routerValAccuracy": 0.91852,
+    "byDomain": {
+      "print": 0.98794,
+      "table": 0.99342,
+      "handwriting": 0.73132,
+      "exam": 0.98102
+    },
+    "expertHistogram": [
+      490,
+      477,
+      421,
+      502
+    ]
+  },
+  "totalWallSec": 617.75,
+  "epochLogs": [
+    {
+      "phase": "handwriting_tail",
+      "epoch": 1,
+      "sec": 36.13,
+      "lossQ12": 1026393364,
+      "flips": 111,
+      "flippedCtc": 111,
+      "flippedFf2": 0,
+      "overallOneMinusCer": 0.90682,
+      "handwritingOneMinusCer": 0.7298,
+      "improved": false
+    },
+    {
+      "phase": "handwriting_tail",
+      "epoch": 2,
+      "sec": 36.12,
+      "lossQ12": 1025942064,
+      "flips": 588,
+      "flippedCtc": 588,
+      "flippedFf2": 0,
+      "overallOneMinusCer": 0.90704,
+      "handwritingOneMinusCer": 0.73051,
+      "improved": true
+    },
+    {
+      "phase": "handwriting_tail",
+      "epoch": 3,
+      "sec": 36.52,
+      "lossQ12": 1025381824,
+      "flips": 899,
+      "flippedCtc": 899,
+      "flippedFf2": 0,
+      "overallOneMinusCer": 0.90695,
+      "handwritingOneMinusCer": 0.7302,
+      "improved": false
+    },
+    {
+      "phase": "handwriting_tail",
+      "epoch": 4,
+      "sec": 39.96,
+      "lossQ12": 1024526667,
+      "flips": 4914,
+      "flippedCtc": 954,
+      "flippedFf2": 3960,
+      "overallOneMinusCer": 0.90723,
+      "handwritingOneMinusCer": 0.73122,
+      "improved": true
+    },
+    {
+      "phase": "handwriting_tail",
+      "epoch": 5,
+      "sec": 36.48,
+      "lossQ12": 1021141810,
+      "flips": 15293,
+      "flippedCtc": 880,
+      "flippedFf2": 14413,
+      "overallOneMinusCer": 0.90704,
+      "handwritingOneMinusCer": 0.73071,
+      "improved": false
+    },
+    {
+      "phase": "handwriting_tail",
+      "epoch": 6,
+      "sec": 38.26,
+      "lossQ12": 1017314883,
+      "flips": 17778,
+      "flippedCtc": 978,
+      "flippedFf2": 16800,
+      "overallOneMinusCer": 0.90707,
+      "handwritingOneMinusCer": 0.73081,
+      "improved": false
+    },
+    {
+      "phase": "polish_exam",
+      "epoch": 1,
+      "sec": 36.17,
+      "flips": 149,
+      "overallOneMinusCer": 0.90726,
+      "improved": true
+    },
+    {
+      "phase": "polish_exam",
+      "epoch": 2,
+      "sec": 35.82,
+      "flips": 294,
+      "overallOneMinusCer": 0.90726,
+      "improved": false
+    },
+    {
+      "phase": "polish_exam",
+      "epoch": 3,
+      "sec": 38.11,
+      "flips": 1948,
+      "overallOneMinusCer": 0.90723,
+      "improved": false
+    }
+  ]
+}

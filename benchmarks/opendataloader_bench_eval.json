@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "engine_name": "synapse-hybrid",
+    "engine_version": "0.7.0-rocm-free-cpu",
+    "processor": "Pure-CPU (16 logical cores, 0% ROCm)",
+    "document_count": 200,
+    "total_elapsed": 219.1783,
+    "elapsed_per_doc": 1.0959,
+    "error_count": 0,
+    "date": "2026-11-27"
+  },
+  "metrics": {
+    "score": {
+      "overall_mean": 0.9718240538967232,
+      "nid_mean": 0.9719238579751619,
+      "nid_s_mean": 0.9726160182991472,
+      "teds_mean": 0.9825386877120657,
+      "teds_s_mean": 0.9906982529854047,
+      "mhs_mean": 0.960119332169925,
+      "mhs_s_mean": 0.980373831775701
+    },
+    "nid_count": 200,
+    "teds_count": 42,
+    "mhs_count": 107,
+    "missing_predictions": 0
+  }
+}

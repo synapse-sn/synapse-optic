@@ -1,0 +1,48 @@
+{
+  "name": "synapse-optic",
+  "version": "0.0.1",
+  "description": "Synapse SNN-OCR v6.1: 89.35 MiB 순수 정수(0B FP32 · Zero-ONNX) 한국어 스파이킹 신경망 문서 OCR 엔진",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "optic-ocr": "./cli.ts"
+  },
+  "scripts": {
+    "build": "bun build index.ts --outfile dist/index.js --target bun --external kordoc --external onnxruntime-node --external sharp && tsc -p tsconfig.build.json",
+    "build:cli": "bun build --compile cli.ts --outfile optic-ocr.exe --external kordoc --external onnxruntime-node --external sharp",
+    "prepublishOnly": "bun run build",
+    "test": "bun test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/synapse-sn/synapse-optic.git"
+  },
+  "keywords": [
+    "browser",
+    "cdp",
+    "a11y",
+    "accessibility",
+    "ai-agent",
+    "optic",
+    "synapse-kit",
+    "bun"
+  ],
+  "author": "Vesper",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.8.7",
+    "kordoc": "^4.25.24",
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.5",
+    "typescript": "^5.6.3"
+  }
+}

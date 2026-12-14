@@ -1,0 +1,19 @@
+{
+  "mode": "Stage6_ROCmFree_CPU_Dewarp_SnnMath_2Col_Hybrid",
+  "rocmRequired": false,
+  "evaluatedPages": 877,
+  "totalPages": 877,
+  "workers": 6,
+  "threadsPerWorker": 2,
+  "errorCount": 0,
+  "errorsSample": [],
+  "wallClockSec": 1106.51,
+  "meanWallSecPerPage": 1.2617,
+  "meanSingleWorkerSecPerPage": 7.374,
+  "totalSnnLeftBrainProbes": 0,
+  "totalVcgSymbolAndNumericGrafts": 0,
+  "totalBioPhysQ12CharCorrections": 0,
+  "totalTwoColumnPagesReordered": 86,
+  "totalForeignRemoved": 0,
+  "predsPath": "C:\\Users\\minse\\.gemini\\antigravity\\scratch\\koocr-bench-v2\\preds_synapse_snn_v2.jsonl"
+}

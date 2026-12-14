@@ -1,0 +1,12 @@
+============================================================
+synapse-snn-v5-zero-fp32 : Average Score: 70.1% ± 0.7% (over 57046 tests)
+    absent  : 83.0% (657/792 tests)
+    baseline: 100.0% (849/849 tests)
+    present : 66.7% (4196/6290 tests)
+    table   : 30.8% (15138/49115 tests)
+
+    Results by JSONL file:
+        baseline                      : 100.0% (849/849 tests)
+        header_footer_tests.jsonl     : 83.0% (657/792 tests)
+        tables.jsonl                  : 30.8% (15138/49115 tests)
+        text_present.jsonl            : 66.7% (4196/6290 tests)

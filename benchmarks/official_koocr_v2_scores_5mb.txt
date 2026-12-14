@@ -1,0 +1,13 @@
+tier=full
+accounting_table SynapseSNN n=  87 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.8707 form 0.9696 content 0.8823 teds 0.9259 teds_s 0.9553 grid_exact 0.7586
+drug_label     SynapseSNN n=  80 missing=0 bbox 0.0000 foreign 0.0000 cer 0.1972 order 1.0000
+gwanbo_table   SynapseSNN n=  81 missing=0 bbox 0.0000 foreign 0.0000 order 0.8785 cer 0.2754
+handwritten_owner20 SynapseSNN n=  18 missing=0 bbox 0.0000 foreign 0.0000 cer 0.9598
+handwritten_rw11 SynapseSNN n=  90 missing=0 bbox 0.0000 foreign 0.0000 cer 0.9723
+kdi_headings   SynapseSNN n= 158 missing=0 bbox 0.0000 foreign 0.0000 order 0.8672 cer 0.1541 heading_recall 0.0949
+kostat_wide    SynapseSNN n=  80 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.5568 form 0.7993 content 0.7322 teds 0.7658 teds_s 0.6727 grid_exact 0.0125
+medical_form_synth SynapseSNN n=  47 missing=0 bbox 0.0000 foreign 0.0000 order 1.0000 cer 0.3021
+patent_exp     SynapseSNN n=  85 missing=0 bbox 0.0000 foreign 0.0000 order 0.9247 cer 0.2193
+suneung2026    SynapseSNN n= 580 missing=0 bbox 0.0000 foreign 0.0000 order 0.6492 cer 0.7980 mark_keep 0.5516
+tables         SynapseSNN n=  86 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.4957 form 0.7454 content 0.6652 teds 0.7053 teds_s 0.6043 grid_exact 0.0698
+user_real      SynapseSNN n=  58 missing=0 bbox 0.0000 foreign 0.0000 order 0.8400 cer 0.5444

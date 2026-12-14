@@ -1,0 +1,11 @@
+{
+  "benchmark": "ONTHEIT/KDoc-OCRBench-V2",
+  "candidate": "synapse-hybrid-v2",
+  "mode": "docparse",
+  "rocmRequired": false,
+  "totalDocuments": 849,
+  "errorCount": 0,
+  "wallClockSec": 1763.22,
+  "secPerDoc": 2.0768,
+  "outputDir": "C:\\Users\\minse\\.gemini\\antigravity\\scratch\\KDoc-OCRBench-V2\\synapse-hybrid-v2"
+}

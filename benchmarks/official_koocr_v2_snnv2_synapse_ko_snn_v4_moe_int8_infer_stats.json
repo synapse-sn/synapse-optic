@@ -1,0 +1,20 @@
+{
+  "mode": "snn_v2",
+  "weights": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v4_moe_int8.snnbin",
+  "rocmRequired": false,
+  "evaluatedPages": 253,
+  "totalPages": 877,
+  "workers": 8,
+  "threadsPerWorker": 2,
+  "errorCount": 0,
+  "errorsSample": [],
+  "wallClockSec": 332.42,
+  "meanWallSecPerPage": 1.3139,
+  "meanSingleWorkerSecPerPage": 10.1867,
+  "totalSnnLeftBrainProbes": 0,
+  "totalVcgSymbolAndNumericGrafts": 0,
+  "totalBioPhysQ12CharCorrections": 0,
+  "totalTwoColumnPagesReordered": 1,
+  "totalForeignRemoved": 0,
+  "predsPath": "C:\\Users\\minse\\.gemini\\antigravity\\scratch\\koocr-bench-v2\\preds_synapse_snn_v2_synapse_ko_snn_v4_moe_int8.jsonl"
+}

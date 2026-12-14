@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "webgpuAvailable": true,
+  "rocmRequired": false,
+  "adapterInfo": {
+    "vendor": "amd",
+    "architecture": "rdna-2",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "retinaKernel": {
+    "width": 1024,
+    "height": 1024,
+    "totalSpikes": 629624,
+    "activePixels": 157406,
+    "cpuGpuExactMatchRate": 1,
+    "dispatchMs": 36.9
+  },
+  "mathLifBatchKernel": {
+    "batchSize": 512,
+    "numClasses": 36,
+    "gpuDispatchMs": 20,
+    "perSampleUs": 39.06,
+    "cpuGpuLabelMatchRate": 1,
+    "maxLogitAbsDiff": 0.000005,
+    "meanCosineSimilarity": 1
+  },
+  "rustCpuComparison": {
+    "rustCpuTotalBatchMs": 91.576,
+    "webgpuReadoutDispatchMs": 20,
+    "speedupVsSequentialCpuReadout": 4.58
+  }
+}

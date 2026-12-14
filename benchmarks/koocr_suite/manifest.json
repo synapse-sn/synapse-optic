@@ -1,0 +1,1808 @@
+{
+  "suiteName": "Synapse KoOCR-Style 25-Page Multi-Category Benchmark",
+  "totalPages": 25,
+  "categories": [
+    "cat1_gazette_clean",
+    "cat2_financial_tables",
+    "cat3_scanned_degraded",
+    "cat4_mixed_tech_legal",
+    "cat5_low_contrast_light_font"
+  ],
+  "pages": [
+    {
+      "id": "cat1_gazette_clean_p01",
+      "category": "cat1_gazette_clean",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat1_gazette_clean_p01.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 과학기술정보통신부 공고 제2024-19호",
+        "과학기술정보통신부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 2.2% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 95.1%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2024년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "인천광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "11,730건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "강원특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "8,230건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat1_gazette_clean_p02",
+      "category": "cat1_gazette_clean",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat1_gazette_clean_p02.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 통계청 공고 제2025-26호",
+        "통계청는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 2.6% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 96.0%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2025년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "부산광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "12,960건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "충청남도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "9,040건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat1_gazette_clean_p03",
+      "category": "cat1_gazette_clean",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat1_gazette_clean_p03.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 기획재정부 공고 제2026-33호",
+        "기획재정부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.0% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 96.9%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2026년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "대구광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "14,190건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "제주특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "9,850건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat1_gazette_clean_p04",
+      "category": "cat1_gazette_clean",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat1_gazette_clean_p04.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 한국은행 공고 제2027-39호",
+        "한국은행는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.4% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 97.8%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2027년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "서울특별시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "15,420건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "경기도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "10,660건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat1_gazette_clean_p05",
+      "category": "cat1_gazette_clean",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat1_gazette_clean_p05.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 행정안전부 공고 제2023-47호",
+        "행정안전부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.8% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 98.7%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2023년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "인천광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "16,650건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "강원특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "11,470건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat2_financial_tables_p01",
+      "category": "cat2_financial_tables",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat2_financial_tables_p01.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "2024년도 재무 결산 요약 보고서",
+        "전년대비 매출액은 +12.70% 성장했다.",
+        "부채비율은 42.8% 수준을 유지했다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "항목"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "결산 및 증감(%)"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "손익"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "매출액"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "33,600원"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "영업이익"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "5,540원"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat2_financial_tables_p02",
+      "category": "cat2_financial_tables",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat2_financial_tables_p02.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "2025년도 재무 결산 요약 보고서",
+        "전년대비 매출액은 +13.90% 성장했다.",
+        "부채비율은 43.5% 수준을 유지했다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "항목"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "결산 및 증감(%)"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "손익"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "매출액"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "36,000원"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "영업이익"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "6,190원"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat2_financial_tables_p03",
+      "category": "cat2_financial_tables",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat2_financial_tables_p03.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "2026년도 재무 결산 요약 보고서",
+        "전년대비 매출액은 +15.10% 성장했다.",
+        "부채비율은 44.2% 수준을 유지했다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "항목"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "결산 및 증감(%)"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "손익"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "매출액"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "38,400원"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "영업이익"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "6,840원"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat2_financial_tables_p04",
+      "category": "cat2_financial_tables",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat2_financial_tables_p04.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "2027년도 재무 결산 요약 보고서",
+        "전년대비 매출액은 +16.30% 성장했다.",
+        "부채비율은 44.9% 수준을 유지했다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "항목"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "결산 및 증감(%)"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "손익"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "매출액"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "40,800원"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "영업이익"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "7,490원"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat2_financial_tables_p05",
+      "category": "cat2_financial_tables",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat2_financial_tables_p05.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "2023년도 재무 결산 요약 보고서",
+        "전년대비 매출액은 +17.50% 성장했다.",
+        "부채비율은 45.6% 수준을 유지했다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "항목"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "결산 및 증감(%)"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "손익"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "매출액"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "43,200원"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "영업이익"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "8,140원"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat3_scanned_degraded_p01",
+      "category": "cat3_scanned_degraded",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat3_scanned_degraded_p01.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 행정안전부 공고 제2024-22호",
+        "행정안전부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 2.2% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 95.1%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2024년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "인천광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "11,730건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "강원특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "8,230건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat3_scanned_degraded_p02",
+      "category": "cat3_scanned_degraded",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat3_scanned_degraded_p02.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 산업통상자원부 공고 제2025-28호",
+        "산업통상자원부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 2.6% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 96.0%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2025년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "부산광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "12,960건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "충청남도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "9,040건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat3_scanned_degraded_p03",
+      "category": "cat3_scanned_degraded",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat3_scanned_degraded_p03.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 과학기술정보통신부 공고 제2026-34호",
+        "과학기술정보통신부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.0% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 96.9%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2026년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "대구광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "14,190건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "제주특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "9,850건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat3_scanned_degraded_p04",
+      "category": "cat3_scanned_degraded",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat3_scanned_degraded_p04.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 통계청 공고 제2027-41호",
+        "통계청는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.4% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 97.8%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2027년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "서울특별시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "15,420건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "경기도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "10,660건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat3_scanned_degraded_p05",
+      "category": "cat3_scanned_degraded",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat3_scanned_degraded_p05.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 기획재정부 공고 제2023-49호",
+        "기획재정부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.8% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 98.7%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2023년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "인천광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "16,650건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "강원특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "11,470건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat4_mixed_tech_legal_p01",
+      "category": "cat4_mixed_tech_legal",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat4_mixed_tech_legal_p01.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "제21조 (시냅스 보안 기준)",
+        "기관은 SQLite WAL 암호화 검증을 유지한다.",
+        "API v1.0 토큰은 ROCm 서버에서 인증한다.",
+        "2024.11.26 기준 처리량 효율이 확인되었다.",
+        "표준 절차 규정에 따라 위험평가를 산출한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "성능 및 지연시간"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "코어"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Rust"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "20ms"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "SNN-OCR"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "92%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat4_mixed_tech_legal_p02",
+      "category": "cat4_mixed_tech_legal",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat4_mixed_tech_legal_p02.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "제27조 (시냅스 보안 기준)",
+        "기관은 SQLite WAL 암호화 검증을 유지한다.",
+        "API v1.0 토큰은 ROCm 서버에서 인증한다.",
+        "2025.11.26 기준 처리량 효율이 확인되었다.",
+        "표준 절차 규정에 따라 위험평가를 산출한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "성능 및 지연시간"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "코어"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Rust"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "22ms"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "SNN-OCR"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "93%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat4_mixed_tech_legal_p03",
+      "category": "cat4_mixed_tech_legal",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat4_mixed_tech_legal_p03.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "제34조 (시냅스 보안 기준)",
+        "기관은 SQLite WAL 암호화 검증을 유지한다.",
+        "API v1.0 토큰은 ROCm 서버에서 인증한다.",
+        "2026.11.26 기준 처리량 효율이 확인되었다.",
+        "표준 절차 규정에 따라 위험평가를 산출한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "성능 및 지연시간"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "코어"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Rust"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "24ms"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "SNN-OCR"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "94%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat4_mixed_tech_legal_p04",
+      "category": "cat4_mixed_tech_legal",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat4_mixed_tech_legal_p04.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "제39조 (시냅스 보안 기준)",
+        "기관은 SQLite WAL 암호화 검증을 유지한다.",
+        "API v1.0 토큰은 ROCm 서버에서 인증한다.",
+        "2027.11.26 기준 처리량 효율이 확인되었다.",
+        "표준 절차 규정에 따라 위험평가를 산출한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "성능 및 지연시간"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "코어"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Rust"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "26ms"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "SNN-OCR"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "95%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat4_mixed_tech_legal_p05",
+      "category": "cat4_mixed_tech_legal",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat4_mixed_tech_legal_p05.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "제50조 (시냅스 보안 기준)",
+        "기관은 SQLite WAL 암호화 검증을 유지한다.",
+        "API v1.0 토큰은 ROCm 서버에서 인증한다.",
+        "2023.11.26 기준 처리량 효율이 확인되었다.",
+        "표준 절차 규정에 따라 위험평가를 산출한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "성능 및 지연시간"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "코어"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Rust"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "28ms"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "SNN-OCR"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "96%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat5_low_contrast_light_font_p01",
+      "category": "cat5_low_contrast_light_font",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat5_low_contrast_light_font_p01.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 통계청 공고 제2024-21호",
+        "통계청는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 2.2% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 95.1%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2024년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "인천광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "11,730건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "강원특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "8,230건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat5_low_contrast_light_font_p02",
+      "category": "cat5_low_contrast_light_font",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat5_low_contrast_light_font_p02.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 기획재정부 공고 제2025-26호",
+        "기획재정부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 2.6% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 96.0%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2025년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "부산광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "12,960건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "충청남도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "9,040건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat5_low_contrast_light_font_p03",
+      "category": "cat5_low_contrast_light_font",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat5_low_contrast_light_font_p03.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 한국은행 공고 제2026-35호",
+        "한국은행는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.0% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 96.9%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2026년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "대구광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "14,190건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "제주특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "9,850건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat5_low_contrast_light_font_p04",
+      "category": "cat5_low_contrast_light_font",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat5_low_contrast_light_font_p04.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 행정안전부 공고 제2027-40호",
+        "행정안전부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.4% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 97.8%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2027년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "서울특별시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "15,420건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "경기도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "10,660건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat5_low_contrast_light_font_p05",
+      "category": "cat5_low_contrast_light_font",
+      "imagePath": "D:\\synapse\\optic\\benchmarks\\koocr_suite\\cat5_low_contrast_light_font_p05.png",
+      "width": 960,
+      "height": 1040,
+      "expectedReadingOrderTexts": [
+        "대한민국 산업통상자원부 공고 제2023-47호",
+        "산업통상자원부는 수출입 동향을 분석한다.",
+        "경제성장률은 전년대비 3.8% 증가했다.",
+        "시냅스 시스템은 보안을 강화한다.",
+        "행정안전부는 처리 절차를 개선한다.",
+        "예산안 집행률은 98.7%를 달성했다.",
+        "데이터베이스 토큰 검증을 보장한다."
+      ],
+      "expectedTables": [
+        {
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "구분"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "2023년 실적"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "수도권"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "인천광역시"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "16,650건"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "강원특별자치도"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "11,470건"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

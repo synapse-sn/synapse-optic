@@ -1,0 +1,17 @@
+[package]
+name = "synapse_snn_trainer"
+version = "0.1.0"
+edition = "2021"
+description = "FP32/BF16/I16 마스터 가중치 0B 순수 이산 정수(w_i8 + 4-bit 히스테리시스 + Tropical 대마진) SNN 학습 엔진"
+
+[lib]
+name = "synapse_snn_trainer"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+synapse_snn_ocr = { path = "../native-ocr" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

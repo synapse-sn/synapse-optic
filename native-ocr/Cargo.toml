@@ -1,0 +1,14 @@
+[package]
+name = "synapse_snn_ocr"
+version = "0.1.0"
+edition = "2021"
+description = "Synapse Optic용 초경량 SNN 비전·표 복원·한국어 자모 CTC 네이티브 코어"
+
+[lib]
+name = "synapse_snn_ocr"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

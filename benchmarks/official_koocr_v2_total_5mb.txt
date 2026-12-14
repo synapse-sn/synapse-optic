@@ -1,0 +1,7 @@
+=== v3 TOTAL ===
+engine           total   tables  text    hand    order   tbl_form tbl_text
+SynapseSNN       0.582   0.760   0.589   0.034   0.770   0.811    0.735
+
+=== v2 TOTAL ===
+engine           total   tables  text    hand    order   tbl_form tbl_text
+SynapseSNN       0.627   0.760   0.589   0.034   0.770   0.811    0.735

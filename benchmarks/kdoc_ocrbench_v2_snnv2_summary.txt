@@ -1,0 +1,12 @@
+============================================================
+synapse-snn-v2       : Average Score: 63.9% ± 1.0% (over 57046 tests)
+    absent  : 65.8% (521/792 tests)
+    baseline: 94.3% (801/849 tests)
+    present : 66.4% (4176/6290 tests)
+    table   : 29.2% (14358/49115 tests)
+
+    Results by JSONL file:
+        baseline                      : 94.3% (801/849 tests)
+        header_footer_tests.jsonl     : 65.8% (521/792 tests)
+        tables.jsonl                  : 29.2% (14358/49115 tests)
+        text_present.jsonl            : 66.4% (4176/6290 tests)

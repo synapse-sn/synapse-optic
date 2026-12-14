@@ -1,0 +1,13 @@
+tier=full
+accounting_table SynapseSnnV4ZeroFp32V4Final n=  87 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.8419 form 0.9451 content 0.9120 teds 0.9285 teds_s 0.9266 grid_exact 0.7011
+drug_label     SynapseSnnV4ZeroFp32V4Final n=  80 missing=0 bbox 0.0000 foreign 0.0000 cer 0.1891 order 1.0000
+gwanbo_table   SynapseSnnV4ZeroFp32V4Final n=  81 missing=0 bbox 0.0000 foreign 0.0000 order 0.8819 cer 0.2400
+handwritten_owner20 SynapseSnnV4ZeroFp32V4Final n=  18 missing=0 bbox 0.0000 foreign 0.0000 cer 0.8430
+handwritten_rw11 SynapseSnnV4ZeroFp32V4Final n=  90 missing=0 bbox 0.0000 foreign 0.0000 cer 0.8135
+kdi_headings   SynapseSnnV4ZeroFp32V4Final n= 158 missing=0 bbox 0.0000 foreign 0.0000 order 0.9126 cer 0.0806 heading_recall 0.4367
+kostat_wide    SynapseSnnV4ZeroFp32V4Final n=  80 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.5587 form 0.8011 content 0.7419 teds 0.7715 teds_s 0.6613 grid_exact 0.0125
+medical_form_synth SynapseSnnV4ZeroFp32V4Final n=  47 missing=0 bbox 0.0000 foreign 0.0000 order 1.0000 cer 0.2541
+patent_exp     SynapseSnnV4ZeroFp32V4Final n=  85 missing=0 bbox 0.0000 foreign 0.0000 order 0.9607 cer 0.1734
+suneung2026    SynapseSnnV4ZeroFp32V4Final n= 580 missing=0 bbox 0.0000 foreign 0.0000 order 0.8397 cer 0.5527 mark_keep 0.7847
+tables         SynapseSnnV4ZeroFp32V4Final n=  86 missing=0 bbox 0.0000 foreign 0.0000 teds_old 0.5526 form 0.7828 content 0.7175 teds 0.7501 teds_s 0.6444 grid_exact 0.1047
+user_real      SynapseSnnV4ZeroFp32V4Final n=  58 missing=0 bbox 0.0000 foreign 0.0000 order 0.8598 cer 0.5092

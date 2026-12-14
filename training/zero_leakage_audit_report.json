@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "accelerator": {
+    "torchVersion": "2.9.1+rocmsdk20260116",
+    "cudaOrRocmAvailable": true,
+    "deviceName": "AMD Radeon RX 9060 XT",
+    "vramMiB": 16304
+  },
+  "indexedKoocrPages": 877,
+  "indexedKdocPdfs": 849,
+  "indexedTotalHashes": 1718,
+  "manifests": [
+    {
+      "manifest": "D:\\synapse\\optic\\runs\\moe_dataset\\domains.jsonl",
+      "exists": true,
+      "checkedRows": 24510,
+      "checkedImages": 24510,
+      "uniqueSources": 5754,
+      "violations": []
+    }
+  ],
+  "totalViolations": 0
+}

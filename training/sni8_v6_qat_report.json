@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "modelVersion": 6,
+  "weightsPath": "D:\\synapse\\optic\\native-ocr\\weights\\synapse_ko_snn_v6_moe_int8.snnbin",
+  "weightsBytes": 71492612,
+  "weightsMiB": 68.18,
+  "fp32WeightBytes": 0,
+  "inputHeight": 48,
+  "dModel": 512,
+  "numBlocks": 6,
+  "architecture": "H=48 + 3-Band Vertical Topology (c4=320) + 1 Shared + 4 Routed SNN-MoE",
+  "trainSamples": 28620,
+  "valSamples": 1890,
+  "routerTrainAcc": 0.859,
+  "initPytorchVal": {
+    "overall1MinusCer": 0.20816,
+    "print": 0.14743,
+    "table": 0.2528,
+    "handwriting": 0.19142,
+    "exam": 0.25533
+  },
+  "v5RustZeroFp32Val": {
+    "overall1MinusCer": 0.90625,
+    "routerAcc": 0.85344,
+    "print": 0.98581,
+    "table": 0.99342,
+    "handwriting": 0.73386,
+    "exam": 0.97678
+  },
+  "v6RustZeroFp32Val": {
+    "overall1MinusCer": 0.92365,
+    "routerAcc": 0.85185,
+    "print": 0.98556,
+    "table": 0.99342,
+    "handwriting": 0.79028,
+    "exam": 0.97678
+  },
+  "history": [
+    {
+      "phase": "PhaseA-qcfs",
+      "epoch": 1,
+      "mode": "qcfs",
+      "qat": false,
+      "poolSize": 28620,
+      "meanLoss": 0.811,
+      "sharedSnnVal": {
+        "overall1MinusCer": 0.04379,
+        "print": 0.03441,
+        "table": 0.00044,
+        "handwriting": 0.05866,
+        "exam": 0.05715
+      },
+      "elapsedSec": 562.8
+    },
+    {
+      "phase": "PhaseA-qcfs",
+      "epoch": 2,
+      "mode": "qcfs",
+      "qat": false,
+      "poolSize": 28620,
+      "meanLoss": 0.4893,
+      "sharedSnnVal": {
+        "overall1MinusCer": 0.0,
+        "print": 0.0,
+        "table": 0.0,
+        "handwriting": 0.0,
+        "exam": 0.0
+      },
+      "elapsedSec": 641.7
+    },
+    {
+      "phase": "PhaseA-snn",
+      "epoch": 3,
+      "mode": "snn",
+      "qat": false,
+      "poolSize": 6400,
+      "meanLoss": 1.0115,
+      "sharedSnnVal": {
+        "overall1MinusCer": 0.88414,
+        "print": 0.94324,
+        "table": 0.97323,
+        "handwriting": 0.72522,
+        "exam": 0.95695
+      },
+      "elapsedSec": 508.8
+    },
+    {
+      "phase": "PhaseA-snn",
+      "epoch": 4,
+      "mode": "snn",
+      "qat": true,
+      "poolSize": 3600,
+      "meanLoss": 0.9692,
+      "sharedSnnVal": {
+        "overall1MinusCer": 0.88782,
+        "print": 0.94851,
+        "table": 0.97542,
+        "handwriting": 0.72949,
+        "exam": 0.95939
+      },
+      "elapsedSec": 278.6
+    }
+  ],
+  "wallClockSec": 408.37
+}
