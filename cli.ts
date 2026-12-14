@@ -110,6 +110,7 @@ Synapse Optic OCR v${CLI_VERSION} (v6.1 Zero-FP32 · Zero-ONNX · HWP/PDF/오피
   -c, --clean         페이지 머리글·바닥글·쪽번호 깔끔 제거 (--remove-header-footer)
   -j, --json          JSON 형식으로 출력 (-f json)
   -t, --txt, --text   순수 텍스트로 출력 (-f txt)
+  -md, --md           마크다운 형식으로 출력 (-f md, 기본값)
   -f, --format <형식> 출력 형식: md (기본) | txt | json
   -r, --recursive     폴더 입력 시 하위 폴더까지 모두 변환
   -q, --quiet         진행/메모리 로그 숨김 (결과 텍스트만 출력)
@@ -657,8 +658,9 @@ async function runDoctor(
 }
 
 export async function runCli(): Promise<void> {
+  const normalizedArgs = process.argv.slice(2).map((arg) => (arg === "-md" ? "--md" : arg));
   const { values, positionals } = parseArgs({
-    args: process.argv.slice(2),
+    args: normalizedArgs,
     allowPositionals: true,
     options: {
       mode: { type: "string", short: "m", default: "snn_v2" },

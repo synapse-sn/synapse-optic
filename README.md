@@ -66,7 +66,7 @@ Synapse Optic은 외부 클라우드 API·GPU VLM·ONNX 런타임 없이 **순�
 | `--clean`, `--remove-header-footer` | `-c` | 페이지 머리글·바닥글·쪽번호 자동 제거 |
 | `--json` | `-j` | 출력 형식을 JSON으로 지정 (`-f json`과 동일) |
 | `--txt`, `--text` | `-t` | 출력 형식을 순수 텍스트로 지정 (`-f txt`와 동일) |
-| `--md` | — | 출력 형식을 마크다운으로 지정 (`-f md`, 기본값) |
+| `--md` | `-md` | 출력 형식을 마크다운으로 지정 (`-f md`, 기본값) |
 | `--format <md\|txt\|json>` | `-f` | 출력 형식 직접 지정 (`markdown`, `text`, `json`도 허용) |
 | `--recursive` | `-r` | 폴더 입력 시 하위 디렉터리까지 재귀 탐색해 일괄 변환 |
 | `--quiet` | `-q` | 진행률·메모리·토큰 로그(`stderr`) 숨김 (스크립트/파이프용) |
