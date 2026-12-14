@@ -18,7 +18,7 @@
   },
   "scripts": {
     "build": "bun build index.ts --outfile dist/index.js --target bun --external kordoc --external onnxruntime-node --external sharp && tsc -p tsconfig.build.json",
-    "build:cli": "bun build --compile cli.ts --outfile optic-ocr.exe --external kordoc --external onnxruntime-node --external sharp",
+    "build:cli": "bun run scripts/build_cli.ts",
     "prepublishOnly": "bun run build",
     "test": "bun test"
   },

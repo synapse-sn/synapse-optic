@@ -1732,6 +1732,83 @@ pub unsafe extern "C" fn snn_ocr_preprocess_line_u8_ffi(
     ow as i32
 }
 
+/// 범용 이미지(PNG/JPEG/WebP/BMP/GIF/TIFF) 헤더에서 너비·높이 조회 (C ABI)
+///
+/// # Safety
+/// `bytes`는 `len` 바이트 이상의 유효한 읽기 버퍼, `out_w`/`out_h`는 유효한 쓰기 포인터여야 합니다.
+#[no_mangle]
+pub unsafe extern "C" fn snn_ocr_probe_image_dims(
+    bytes: *const u8,
+    len: u32,
+    out_w: *mut u32,
+    out_h: *mut u32,
+) -> i32 {
+    if bytes.is_null() || out_w.is_null() || out_h.is_null() || len == 0 {
+        return -1;
+    }
+    let slice_bytes = unsafe { slice::from_raw_parts(bytes, len as usize) };
+    let cursor = std::io::Cursor::new(slice_bytes);
+    let reader = match image::ImageReader::new(cursor).with_guessed_format() {
+        Ok(r) => r,
+        Err(_) => return -2,
+    };
+    let (w, h) = match reader.into_dimensions() {
+        Ok(d) => d,
+        Err(_) => return -3,
+    };
+    if w == 0 || h == 0 || (w as usize) > MAX_IMAGE_DIM || (h as usize) > MAX_IMAGE_DIM
+        || (w as usize).saturating_mul(h as usize) > MAX_IMAGE_PIXELS
+    {
+        return -4;
+    }
+    unsafe {
+        *out_w = w;
+        *out_h = h;
+    }
+    0
+}
+
+/// 범용 이미지(PNG/JPEG/WebP/BMP/GIF/TIFF)를 8비트 그레이스케일 버퍼로 디코딩 (C ABI)
+///
+/// # Safety
+/// `bytes`는 `len` 바이트 이상, `out_buf`는 `out_cap` 바이트 이상, `out_w`/`out_h`는 유효한 쓰기 포인터여야 합니다.
+#[no_mangle]
+pub unsafe extern "C" fn snn_ocr_decode_image_to_gray(
+    bytes: *const u8,
+    len: u32,
+    out_buf: *mut u8,
+    out_cap: u32,
+    out_w: *mut u32,
+    out_h: *mut u32,
+) -> i32 {
+    if bytes.is_null() || out_buf.is_null() || out_w.is_null() || out_h.is_null() || len == 0 {
+        return -1;
+    }
+    let slice_bytes = unsafe { slice::from_raw_parts(bytes, len as usize) };
+    let dyn_img = match image::load_from_memory(slice_bytes) {
+        Ok(im) => im,
+        Err(_) => return -2,
+    };
+    let gray = dyn_img.into_luma8();
+    let (w, h) = gray.dimensions();
+    let needed = (w as usize).saturating_mul(h as usize);
+    if w == 0 || h == 0 || (w as usize) > MAX_IMAGE_DIM || (h as usize) > MAX_IMAGE_DIM
+        || needed > MAX_IMAGE_PIXELS
+    {
+        return -3;
+    }
+    if needed > out_cap as usize {
+        return -4;
+    }
+    let dst = unsafe { slice::from_raw_parts_mut(out_buf, needed) };
+    dst.copy_from_slice(gray.as_raw());
+    unsafe {
+        *out_w = w;
+        *out_h = h;
+    }
+    needed as i32
+}
+
 /// C ABI가 할당한 JSON 문자열 포인터를 안전하게 해제
 ///
 /// # Safety

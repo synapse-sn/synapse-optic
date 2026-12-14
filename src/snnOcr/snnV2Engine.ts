@@ -275,7 +275,7 @@ export class SynapseSnnV2Engine {
     if (!this.kordocPromise) {
       this.kordocPromise = (async () => {
         try {
-          const mod = (await import(LOCAL_SPECIALIST_CONFIG.MODULE_SPECIFIER)) as Partial<KordocModule>;
+          const mod = (await import("kordoc")) as Partial<KordocModule>;
           return typeof mod.parse === "function" ? (mod as KordocModule) : null;
         } catch {
           return null;
@@ -290,15 +290,22 @@ export class SynapseSnnV2Engine {
       try {
         return decodePngToGrayscale(bytes);
       } catch {
-        // 팔레트/인터레이스 PNG는 sharp로 폴백
+        // 팔레트/인터레이스 PNG는 네이티브 Rust 디코더 또는 sharp로 폴백
       }
+    }
+    // 1순위: Rust 네이티브 범용 이미지 디코더 (sharp 없이 JPG/WEBP/BMP/GIF/TIFF/PNG 완전 지원)
+    try {
+      const { bridge } = this.ensureNativeSnn();
+      return bridge.decodeImageToGrayscale(bytes);
+    } catch {
+      // 구버전 DLL 등에서는 sharp 폴백 시도
     }
     const sharpMod = (await import("sharp")) as unknown as
       | ((buf: Buffer) => any)
       | { default?: (buf: Buffer) => any };
     const sharpFn = typeof sharpMod === "function" ? sharpMod : sharpMod.default;
     if (!sharpFn) {
-      throw new Error("[SynapseSnnV2Engine] 비-PNG 이미지 디코딩을 위해 sharp 모듈이 필요합니다.");
+      throw new Error("[SynapseSnnV2Engine] 이미지 디코딩에 실패했습니다 (Rust 디코더/sharp 모두 사용 불가).");
     }
     const buf = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const { data, info } = await sharpFn(buf)
@@ -827,6 +834,9 @@ export class SynapseSnnV2Engine {
       });
       const pages = imgParsed.success ? imgParsed.pageImages ?? [] : [];
       if (pages.length === 0) {
+        if (!textParsed.success && textParsed.error) {
+          throw new Error(`[SynapseSnnV2Engine] PDF 파싱 실패: ${textParsed.error}`);
+        }
         const post = this.postprocessText(rawMd);
         return {
           ok: true,

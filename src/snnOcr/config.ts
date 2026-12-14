@@ -7,45 +7,27 @@ import { fileURLToPath } from "node:url";
 
 const MODULE_DIR = dirname(fileURLToPath(import.meta.url));
 const OPTIC_ROOT = resolve(MODULE_DIR, "..", "..");
+const EXE_DIR = dirname(process.execPath);
+const NATIVE_OCR_LIB_NAME =
+  process.platform === "win32" ? "synapse_snn_ocr.dll" : "libsynapse_snn_ocr.so";
 
 export const SNN_OCR_CONFIG = {
-  /** 네이티브 Rust SNN-OCR 동적 라이브러리 탐색 후보 */
+  /** 네이티브 Rust SNN-OCR 동적 라이브러리 탐색 후보 (실행 파일 위치·워크스페이스 자동 탐색) */
   NATIVE_LIB_CANDIDATES: [
     ...(process.env.SYNAPSE_SNN_OCR_LIB ? [process.env.SYNAPSE_SNN_OCR_LIB] : []),
-    join(
-      OPTIC_ROOT,
-      "native-ocr",
-      "target",
-      "release",
-      process.platform === "win32" ? "synapse_snn_ocr.dll" : "libsynapse_snn_ocr.so"
-    ),
-    join(
-      OPTIC_ROOT,
-      "native-ocr",
-      "target",
-      "debug",
-      process.platform === "win32" ? "synapse_snn_ocr.dll" : "libsynapse_snn_ocr.so"
-    ),
-    resolve(
-      process.cwd(),
-      "optic",
-      "native-ocr",
-      "target",
-      "release",
-      process.platform === "win32" ? "synapse_snn_ocr.dll" : "libsynapse_snn_ocr.so"
-    ),
-    resolve(
-      process.cwd(),
-      "native-ocr",
-      "target",
-      "release",
-      process.platform === "win32" ? "synapse_snn_ocr.dll" : "libsynapse_snn_ocr.so"
-    ),
+    join(EXE_DIR, "native-ocr", "target", "release", NATIVE_OCR_LIB_NAME),
+    join(EXE_DIR, NATIVE_OCR_LIB_NAME),
+    join(OPTIC_ROOT, "native-ocr", "target", "release", NATIVE_OCR_LIB_NAME),
+    join(OPTIC_ROOT, "native-ocr", "target", "debug", NATIVE_OCR_LIB_NAME),
+    resolve(process.cwd(), "optic", "native-ocr", "target", "release", NATIVE_OCR_LIB_NAME),
+    resolve(process.cwd(), "native-ocr", "target", "release", NATIVE_OCR_LIB_NAME),
+    resolve(process.cwd(), NATIVE_OCR_LIB_NAME),
   ] as readonly string[],
 
   /** 학습 완료된 .snnbin 가중치 파일 탐색 후보 (고해상도 SNOC v3 최우선, 미존재 시 v1/v2 폴백) */
   WEIGHTS_CANDIDATES: [
     ...(process.env.SYNAPSE_SNN_OCR_WEIGHTS ? [process.env.SYNAPSE_SNN_OCR_WEIGHTS] : []),
+    join(EXE_DIR, "native-ocr", "weights", "synapse_ko_snn_v3.snnbin"),
     join(OPTIC_ROOT, "native-ocr", "weights", "synapse_ko_snn_v3.snnbin"),
     resolve(process.cwd(), "optic", "native-ocr", "weights", "synapse_ko_snn_v3.snnbin"),
     resolve(process.cwd(), "native-ocr", "weights", "synapse_ko_snn_v3.snnbin"),
@@ -59,9 +41,11 @@ export const SNN_OCR_CONFIG = {
     ...(process.env.SYNAPSE_SNN_ZERO_FP32_WEIGHTS
       ? [process.env.SYNAPSE_SNN_ZERO_FP32_WEIGHTS]
       : []),
+    join(EXE_DIR, "native-ocr", "weights", "synapse_ko_snn_v6_moe_int8.snnbin"),
     join(OPTIC_ROOT, "native-ocr", "weights", "synapse_ko_snn_v6_moe_int8.snnbin"),
     resolve(process.cwd(), "optic", "native-ocr", "weights", "synapse_ko_snn_v6_moe_int8.snnbin"),
     resolve(process.cwd(), "native-ocr", "weights", "synapse_ko_snn_v6_moe_int8.snnbin"),
+    join(EXE_DIR, "native-ocr", "weights", "synapse_ko_snn_v5_moe_int8.snnbin"),
     join(OPTIC_ROOT, "native-ocr", "weights", "synapse_ko_snn_v5_moe_int8.snnbin"),
     resolve(process.cwd(), "optic", "native-ocr", "weights", "synapse_ko_snn_v5_moe_int8.snnbin"),
     resolve(process.cwd(), "native-ocr", "weights", "synapse_ko_snn_v5_moe_int8.snnbin"),
@@ -85,6 +69,7 @@ export const SNN_OCR_CONFIG = {
   /** 순수 CPU 학습 2D 수식·기호 스파이킹 인식기(.snnmath) 가중치 탐색 후보 (ROCm 불필요) */
   MATH_WEIGHTS_CANDIDATES: [
     ...(process.env.SYNAPSE_SNN_MATH_WEIGHTS ? [process.env.SYNAPSE_SNN_MATH_WEIGHTS] : []),
+    join(EXE_DIR, "native-ocr", "weights", "synapse_math_symbol_v1.snnmath"),
     join(OPTIC_ROOT, "native-ocr", "weights", "synapse_math_symbol_v1.snnmath"),
     resolve(process.cwd(), "optic", "native-ocr", "weights", "synapse_math_symbol_v1.snnmath"),
     resolve(process.cwd(), "native-ocr", "weights", "synapse_math_symbol_v1.snnmath"),
@@ -117,10 +102,13 @@ export const SNN_ACCEL_CONFIG = {
   /** 분리형 Rust SNN 가속기 동적 라이브러리 탐색 후보 */
   ACCEL_LIB_CANDIDATES: [
     ...(process.env.SYNAPSE_SNN_ACCEL_LIB ? [process.env.SYNAPSE_SNN_ACCEL_LIB] : []),
+    join(EXE_DIR, "native-accel", "target", "release", ACCEL_LIB_FILENAME),
+    join(EXE_DIR, ACCEL_LIB_FILENAME),
     join(OPTIC_ROOT, "native-accel", "target", "release", ACCEL_LIB_FILENAME),
     join(OPTIC_ROOT, "native-accel", "target", "debug", ACCEL_LIB_FILENAME),
     resolve(process.cwd(), "optic", "native-accel", "target", "release", ACCEL_LIB_FILENAME),
     resolve(process.cwd(), "native-accel", "target", "release", ACCEL_LIB_FILENAME),
+    resolve(process.cwd(), ACCEL_LIB_FILENAME),
   ] as readonly string[],
 
   /** 기본 선호 가속 백엔드 ("auto": CUDA -> ROCm/HIP -> CPU SIMD 자동 판별) */

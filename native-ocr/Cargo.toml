@@ -8,6 +8,9 @@ description = "Synapse Optic용 초경량 SNN 비전·표 복원·한국어 자�
 name = "synapse_snn_ocr"
 crate-type = ["cdylib", "rlib"]
 
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "tiff"] }
+
 [profile.release]
 opt-level = 3
 lto = "thin"

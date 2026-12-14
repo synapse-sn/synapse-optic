@@ -381,6 +381,14 @@ export class SnnOcrNativeBridge {
         args: [FFIType.ptr, FFIType.u32],
         returns: FFIType.ptr,
       },
+      snn_ocr_probe_image_dims: {
+        args: [FFIType.ptr, FFIType.u32, FFIType.ptr, FFIType.ptr],
+        returns: FFIType.i32,
+      },
+      snn_ocr_decode_image_to_gray: {
+        args: [FFIType.ptr, FFIType.u32, FFIType.ptr, FFIType.u32, FFIType.ptr, FFIType.ptr],
+        returns: FFIType.i32,
+      },
       snn_ocr_free_string: {
         args: [FFIType.ptr],
         returns: FFIType.void,
@@ -572,5 +580,45 @@ export class SnnOcrNativeBridge {
       packet.byteLength
     ) as Pointer | null;
     return this.consumeCStringJson<NativePdfVectorTableOutput>(resPtr);
+  }
+
+  /**
+   * Rust 네이티브 범용 이미지 디코더 (sharp 없이 PNG/JPEG/WebP/BMP/GIF/TIFF -> 8비트 그레이스케일)
+   */
+  public decodeImageToGrayscale(encodedBytes: Uint8Array): RawGrayscaleImage {
+    if (encodedBytes.byteLength === 0) {
+      throw new Error("[SnnOcrNativeBridge] 빈 이미지 바이트는 디코딩할 수 없습니다.");
+    }
+    const dimW = new Uint32Array(1);
+    const dimH = new Uint32Array(1);
+    const probeRc = this.lib.symbols.snn_ocr_probe_image_dims(
+      ptr(encodedBytes),
+      encodedBytes.byteLength,
+      ptr(dimW),
+      ptr(dimH)
+    ) as number;
+    if (probeRc !== 0 || dimW[0] === 0 || dimH[0] === 0) {
+      throw new Error(`[SnnOcrNativeBridge] 이미지 헤더 분석 실패 (code=${probeRc})`);
+    }
+    const cap = dimW[0] * dimH[0];
+    const pixels = new Uint8Array(cap);
+    const outW = new Uint32Array(1);
+    const outH = new Uint32Array(1);
+    const decRc = this.lib.symbols.snn_ocr_decode_image_to_gray(
+      ptr(encodedBytes),
+      encodedBytes.byteLength,
+      ptr(pixels),
+      cap,
+      ptr(outW),
+      ptr(outH)
+    ) as number;
+    if (decRc <= 0 || outW[0] === 0 || outH[0] === 0) {
+      throw new Error(`[SnnOcrNativeBridge] 네이티브 이미지 디코딩 실패 (code=${decRc})`);
+    }
+    return {
+      width: outW[0],
+      height: outH[0],
+      pixels: decRc === cap ? pixels : pixels.subarray(0, decRc),
+    };
   }
 }

@@ -90,48 +90,34 @@ interface RunMetrics {
 }
 
 const HELP_TEXT = `
-Synapse Optic OCR CLI v${CLI_VERSION}
+Synapse Optic OCR v${CLI_VERSION} (v6.1 Zero-FP32 · Zero-ONNX · HWP/PDF/오피스/이미지 전 형식 지원)
 
-사용법:
-  optic-ocr [명령] <입력경로...> [옵션]
-  bun cli.ts [명령] <입력경로...> [옵션]
+기본 사용법 (옵션 없이 파일만 넘기면 원본 옆에 .md 자동 저장):
+  optic-ocr <파일|폴더...> [옵션]
 
-추론 모드 (-m, --mode):
-  snn_v2          Zero-ONNX 전환 모드 (HWP/DOCX/PDF 텍스트 순수 파싱 + 이미지 Rust SNN + MD 가중치)
-  biophys_hybrid  기존 원본 하이브리드 모드 (ONNX 스페셜리스트 + SNN VCG 합의)
-  snn_only        순수 20.18MB SNN 단독 고속 모드 (PNG)
+자주 쓰는 명령어 (이것만 알면 됩니다):
+  optic-ocr 문서.png                  -> 문서.md 자동 저장
+  optic-ocr 공문서.hwp                -> 공문서.md 자동 저장 (HWP/HWPX/DOCX/XLSX/PPTX)
+  optic-ocr 보고서.pdf -c             -> 머리글·바닥글 제거 후 보고서.md 저장
+  optic-ocr 사진.jpg -p               -> 저장 없이 터미널에 바로 출력
+  optic-ocr 표.png -j                 -> 표.json 저장 (-t: 표.txt 저장)
+  optic-ocr 문서폴더 -r -o 결과폴더   -> 폴더 내 모든 문서 일괄 변환
+  optic-ocr doctor                    -> 설치·가중치·가속기 상태 한눈에 점검
 
-명령 (생략 시 기본값: ocr):
-  ocr <파일|폴더...>   문서·이미지·HWP·PDF OCR/파싱 실행 (표준입력 '-' 지원)
-  line <이미지>        단일 텍스트 라인 고속 SNN 인식 (PNG)
-  layout <이미지>      Retina 여백·표 격자·다단 레이아웃 분석 (JSON)
-  doctor               네이티브 DLL/SO, SNN 가중치, ONNX 스페셜리스트, MD 가중치 점검
+단축 옵션:
+  -p, --print         저장하지 않고 화면(터미널)에 바로 출력
+  -o, --output <경로> 저장 파일명 또는 출력 폴더 지정
+  -c, --clean         페이지 머리글·바닥글·쪽번호 깔끔 제거 (--remove-header-footer)
+  -j, --json          JSON 형식으로 출력 (-f json)
+  -t, --txt, --text   순수 텍스트로 출력 (-f txt)
+  -f, --format <형식> 출력 형식: md (기본) | txt | json
+  -r, --recursive     폴더 입력 시 하위 폴더까지 모두 변환
+  -q, --quiet         진행/메모리 로그 숨김 (결과 텍스트만 출력)
+  -h, --help          도움말 보기 (-v: 버전)
 
-옵션:
-  -m, --mode <mode>            snn_v2 (기본, Zero-ONNX) | biophys_hybrid | snn_only
-  -o, --output <경로>          저장 파일 또는 출력 폴더 (생략 시 원본 파일명 그대로 같은 폴더에 저장)
-      --stdout                 파일로 저장하지 않고 터미널(표준출력)로 바로 출력
-  -f, --format <fmt>           출력 형식: markdown (기본) | text | json
-  -r, --recursive              폴더 입력 시 하위 디렉터리까지 재귀 탐색
-      --md-weights <경로>      Markdown 가중치 팩(.weights.md) 적용 (여러 번 지정 가능)
-      --html-headings          제목 출력 형식을 HTML(<h1>/<h2>)로 지정
-      --no-korean              한국어 문서 특화 복원/가드 비활성화
-      --remove-header-footer   페이지 머리글·바닥글·쪽번호 제거 활성화
-      --no-html-tables         표를 HTML <table> 대신 일반 마크다운으로 출력
-      --weights <경로>         .snnbin 가중치 경로 직접 지정 (SNOC v3/v4 또는 SNI8 순수 정수)
-      --zero-fp32              100% 무부동소수점(SNI8 순수 정수 SNN-MoE, ~19.7MB) 가중치 자동 선택
-  --borderless-tables          디지털 PDF 무선 수치표 복원 (실험, snn_v2 모드)
-      --lib <경로>             Rust 네이티브 라이브러리(.dll/.so) 경로 직접 지정
-      --accel <백엔드>         Zero-ONNX 가속 백엔드: auto (기본: CUDA/ROCm 자동 인식) | cuda | rocm | wgpu | cpu
-      --accel-lib <경로>       분리형 가속기 라이브러리(synapse_snn_accel) 경로 직접 지정
-  -q, --quiet                  진행·메모리·토큰 로그(stderr) 숨김 (파이프 연결용)
-  -v, --version                버전 출력
-  -h, --help                   도움말 출력
-
-예시:
-  optic-ocr ./공문서.hwp -m snn_v2 -o ./공문서.md
-  optic-ocr ./시험지.png -m snn_v2 --md-weights ./native-ocr/weights/packs/korean_default.weights.md
-  optic-ocr ./문서폴더 -r -m snn_v2 -o ./out_md
+보조 명령 & 고급 옵션:
+  line <이미지> / layout <이미지> / doctor
+  -m <snn_v2|biophys_hybrid|snn_only> | --weights <경로> | --accel <auto|cpu|rocm|cuda> | --no-html-tables
 `.trim();
 
 function toMb(bytes: number): number {
@@ -573,8 +559,19 @@ async function runDoctor(
     }
   };
 
-  const kordocRes = await checkModule(LOCAL_SPECIALIST_CONFIG.MODULE_SPECIFIER);
+  const kordocRes = await (async (): Promise<{ ok: boolean; detail: string }> => {
+    try {
+      const mod = await import("kordoc");
+      return typeof mod.parse === "function"
+        ? { ok: true, detail: "로드 가능" }
+        : { ok: false, detail: "parse 함수 미발견" };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return { ok: false, detail: `미설치/로드 실패 (${msg.split("\n")[0]})` };
+    }
+  })();
   const sharpRes = await checkModule("sharp");
+  const nativeImageDecoderOk = Boolean(foundLib);
 
   const rows: Array<[string, boolean, string]> = [
     ["Rust 네이티브 라이브러리", Boolean(foundLib), foundLib ?? "미발견 (cargo build --release 필요)"],
@@ -586,7 +583,13 @@ async function runDoctor(
       kordocRes.ok,
       kordocRes.ok ? "로드 가능 (HWP/HWPX/DOCX/XLSX/PDF 지원)" : kordocRes.detail,
     ],
-    ["이미지 처리 모듈 (sharp)", sharpRes.ok, sharpRes.detail],
+    [
+      "범용 이미지 디코더",
+      nativeImageDecoderOk || sharpRes.ok,
+      nativeImageDecoderOk
+        ? "Rust 네이티브 내장 (PNG/JPG/WEBP/BMP/GIF/TIFF 지원, sharp 불필요)"
+        : sharpRes.detail,
+    ],
     [
       "Markdown 가중치 팩 (.weights.md)",
       Boolean(mdPack),
@@ -666,6 +669,7 @@ export async function runCli(): Promise<void> {
       "html-headings": { type: "boolean", default: false },
       "no-korean": { type: "boolean", default: false },
       "remove-header-footer": { type: "boolean", default: false },
+      clean: { type: "boolean", short: "c", default: false },
       "no-html-tables": { type: "boolean", default: false },
       "borderless-tables": { type: "boolean", default: false },
       rpi: { type: "boolean", default: false },
@@ -677,6 +681,11 @@ export async function runCli(): Promise<void> {
       accel: { type: "string", default: "auto" },
       "accel-lib": { type: "string" },
       stdout: { type: "boolean", default: false },
+      print: { type: "boolean", short: "p", default: false },
+      json: { type: "boolean", short: "j", default: false },
+      text: { type: "boolean", short: "t", default: false },
+      txt: { type: "boolean", default: false },
+      md: { type: "boolean", default: false },
       quiet: { type: "boolean", short: "q", default: false },
       version: { type: "boolean", short: "v", default: false },
       help: { type: "boolean", short: "h", default: false },
@@ -713,10 +722,12 @@ export async function runCli(): Promise<void> {
     SynapseSnnOcrEngine,
   } = await import("./src/snnOcr");
 
+  const autoZeroFp32Weights = SNN_OCR_CONFIG.ZERO_FP32_WEIGHTS_CANDIDATES.find((p) => existsSync(p));
+  const useZeroFp32Default = Boolean(values["zero-fp32"]) || (!values.weights && Boolean(autoZeroFp32Weights));
   const resolvedWeightsOpt = values.weights
     ? resolve(values.weights)
-    : values["zero-fp32"]
-      ? SNN_OCR_CONFIG.ZERO_FP32_WEIGHTS_CANDIDATES.find((p) => existsSync(p))
+    : useZeroFp32Default
+      ? autoZeroFp32Weights
       : undefined;
 
   let command: Subcommand = "ocr";
@@ -749,14 +760,23 @@ export async function runCli(): Promise<void> {
     process.exit(1);
   }
 
-  const format = values.format as OutputFormat;
+  const rawFmt = (
+    values.json
+      ? "json"
+      : values.text || values.txt
+        ? "text"
+        : values.md
+          ? "markdown"
+          : values.format
+  ).toLowerCase();
+  const format = (rawFmt === "md" ? "markdown" : rawFmt === "txt" ? "text" : rawFmt) as OutputFormat;
   if (format !== "markdown" && format !== "text" && format !== "json") {
-    console.error(`오류: 지원하지 않는 출력 형식입니다: ${values.format} (markdown | text | json)`);
+    console.error(`오류: 지원하지 않는 출력 형식입니다: ${values.format} (md | txt | json)`);
     process.exit(1);
   }
 
   const removeHeaderFooter =
-    Boolean(values["remove-header-footer"]) ||
+    Boolean(values["remove-header-footer"] || values.clean) ||
     mdPack?.layoutProfile.remove_header_footer === true;
 
   const log = (msg: string) => {
@@ -842,7 +862,7 @@ export async function runCli(): Promise<void> {
           libraryPath: values.lib ? resolve(values.lib) : undefined,
           accelLibraryPath: values["accel-lib"] ? resolve(values["accel-lib"]) : undefined,
           weightsPath: resolvedWeightsOpt,
-          zeroFp32: Boolean(values["zero-fp32"]),
+          zeroFp32: useZeroFp32Default,
           koreanDocumentMode: !values["no-korean"],
           headingFormat: values["html-headings"] ? "html" : "markdown",
           removeHeaderFooter,
@@ -945,7 +965,7 @@ export async function runCli(): Promise<void> {
 
       const rendered = formatPageOutput(result, finalText, format, item.path, metrics);
 
-      const printToStdout = Boolean(values.stdout) || item.path === "-";
+      const printToStdout = Boolean(values.stdout || values.print) || item.path === "-";
       if (!printToStdout) {
         let destPath: string;
         if (outArg) {
