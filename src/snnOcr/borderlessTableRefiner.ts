@@ -7,8 +7,8 @@ type ColumnTrack = { xMin: number; xMax: number; center: number };
 type GridCell = { text: string; colspan: number };
 type CandidateTable = { rows: Row[]; tracks: ColumnTrack[]; grid: GridCell[][] };
 
-const MIN_ROWS = 3;
-const MAX_COLUMNS = 14;
+const MIN_ROWS = 2;
+const MAX_COLUMNS = 16;
 const MAX_BLOCKS = 4096;
 const MAX_REGION_CELLS = 240;
 const TEXT_TYPES = new Set(["text", "paragraph", "line", "p"]);
@@ -37,7 +37,7 @@ function pageRows(cells: Cell[], lineHeight: number): Row[] {
       row.cells.every(
         (cell, i) =>
           i === 0 ||
-          cell.box.x - (row.cells[i - 1].box.x + row.cells[i - 1].box.width) >= lineHeight * 0.42
+          cell.box.x - (row.cells[i - 1].box.x + row.cells[i - 1].box.width) >= lineHeight * 0.28
       );
   }
   return rows;
@@ -55,17 +55,20 @@ function buildColumnTracks(
   const maxColsInGroup = Math.max(...rows.map((r) => r.cells.length));
   if (maxColsInGroup < 2 || maxColsInGroup > MAX_COLUMNS) return null;
 
-  // 최다 셀 행(기준 행)들의 X구간을 기반으로 초기 열 트랙 생성
+  // 최다 셀 행(기준 행)들의 X구간을 기반으로 초기 열 트랙 생성 (병합 셀이 많은 표는 1개 기준 행도 허용)
   const anchorRows = rows.filter((r) => r.cells.length === maxColsInGroup);
-  if (anchorRows.length < minAnchorRows) return null;
+  const effectiveMinAnchor = rows.length >= 3 && maxColsInGroup >= 3 ? 1 : minAnchorRows;
+  if (anchorRows.length < effectiveMinAnchor) return null;
 
   const tracks: ColumnTrack[] = [];
   for (let col = 0; col < maxColsInGroup; col++) {
     const colBoxes = anchorRows.map((r) => r.cells[col].box);
-    const aligned = [0, 0.5, 1].some((offset) => {
-      const xs = colBoxes.map((b) => b.x + offset * b.width);
-      return Math.max(...xs) - Math.min(...xs) <= lineHeight * 0.95;
-    });
+    const aligned =
+      colBoxes.length <= 1 ||
+      [0, 0.5, 1].some((offset) => {
+        const xs = colBoxes.map((b) => b.x + offset * b.width);
+        return Math.max(...xs) - Math.min(...xs) <= lineHeight * 1.35;
+      });
     if (!aligned) return null;
     const xMin = Math.min(...colBoxes.map((b) => b.x));
     const xMax = Math.max(...colBoxes.map((b) => b.x + b.width));

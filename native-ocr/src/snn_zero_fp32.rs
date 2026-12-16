@@ -234,13 +234,21 @@ pub fn round_shr_i64(prod: i64, shift: u32) -> i32 {
     }
 }
 
+/// CPU AVX2 지원 여부 1회 캐싱 (핫루프 내 매 호출 feature check 제거)
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[inline(always)]
+fn has_avx2_cached() -> bool {
+    static HAS_AVX2: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *HAS_AVX2.get_or_init(|| std::is_x86_feature_detected!("avx2"))
+}
+
 /// x86_64 AVX2 / aarch64 NEON 순수 정수 스파이크 가중치 가산 (`dst_i32[i] += src_i8[i]`)
 #[inline]
 pub fn simd_add_i8_to_i32(dst: &mut [i32], src: &[i8]) {
     let n = dst.len().min(src.len());
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     {
-        if std::is_x86_feature_detected!("avx2") {
+        if has_avx2_cached() {
             unsafe {
                 simd_add_i8_to_i32_avx2(dst.as_mut_ptr(), src.as_ptr(), n);
             }
@@ -1888,11 +1896,7 @@ impl ZeroFp32SnnModel {
         steps: usize,
         route: bool,
     ) -> RoutedIntLineFeatures {
-        let active_steps = if self.moe.is_some() {
-            self.time_steps
-        } else {
-            steps.clamp(1, self.time_steps.max(1))
-        };
+        let active_steps = steps.clamp(1, self.time_steps.max(1));
         let mut total_spikes: u64 = 0;
         let mut total_neurons: u64 = 0;
 
@@ -2947,6 +2951,19 @@ fn apply_int_lif_repeated_channelwise(
     out
 }
 
+struct ConvScratch {
+    mem: Vec<i32>,
+    cur_hwc: Vec<i32>,
+}
+
+thread_local! {
+    static CONV_SCRATCH: std::cell::RefCell<ConvScratch> = std::cell::RefCell::new(ConvScratch {
+        mem: Vec::new(),
+        cur_hwc: Vec::new(),
+    });
+}
+
+/// 3x3 스파이킹 Conv2d 순전파 (Thread-local Scratchpad 재사용 + stride=1/2 정수 나눗셈 제거)
 fn int_conv2d_spiking_sequence(
     conv: &IntSpikeConv2d,
     seq_in: &[Vec<u8>],
@@ -2960,80 +2977,109 @@ fn int_conv2d_spiking_sequence(
     let out_hw = out_h * out_w;
     let out_c = conv.out_c;
     let out_len = out_c * out_hw;
-    let mut mem = vec![0i32; out_len];
     let mut seq_out = Vec::with_capacity(time_steps);
-    let mut cur_hwc = vec![0i32; out_hw * out_c];
+    let sh = conv.stride_h;
+    let sw = conv.stride_w;
+    let pad = conv.pad;
 
-    for t in 0..time_steps {
-        let inp = &seq_in[t];
-        for cell in cur_hwc.chunks_exact_mut(out_c) {
-            cell.copy_from_slice(&conv.bias_i32);
-        }
+    CONV_SCRATCH.with(|cell| {
+        let mut sc = cell.borrow_mut();
+        sc.mem.clear();
+        sc.mem.resize(out_len, 0);
+        sc.cur_hwc.resize(out_hw * out_c, 0);
+        let ConvScratch { mem, cur_hwc } = &mut *sc;
 
-        for ic in 0..conv.in_c {
-            let in_c_off = ic * in_h * in_w;
-            let w_ic_off = ic * 9;
-            for iy in 0..in_h {
-                let row_off = in_c_off + iy * in_w;
-                for ix in 0..in_w {
-                    if inp[row_off + ix] == 0 {
-                        continue;
-                    }
-                    for ky in 0..3usize {
-                        let Some(sy) = (iy + conv.pad).checked_sub(ky) else {
-                            continue;
-                        };
-                        if sy % conv.stride_h != 0 {
+        for t in 0..time_steps {
+            let inp = &seq_in[t];
+            for cell_buf in cur_hwc.chunks_exact_mut(out_c) {
+                cell_buf.copy_from_slice(&conv.bias_i32);
+            }
+
+            for ic in 0..conv.in_c {
+                let in_c_off = ic * in_h * in_w;
+                let w_ic_off = ic * 9;
+                for iy in 0..in_h {
+                    let row_off = in_c_off + iy * in_w;
+                    let iy_pad = iy + pad;
+                    for ix in 0..in_w {
+                        if inp[row_off + ix] == 0 {
                             continue;
                         }
-                        let oy = sy / conv.stride_h;
-                        if oy >= out_h {
-                            continue;
-                        }
-                        let w_ky_off = (w_ic_off + ky * 3) * out_c;
-                        let out_y_off = oy * out_w;
-                        for kx in 0..3usize {
-                            let Some(sx) = (ix + conv.pad).checked_sub(kx) else {
+                        let ix_pad = ix + pad;
+                        for ky in 0..3usize {
+                            let Some(sy) = iy_pad.checked_sub(ky) else {
                                 continue;
                             };
-                            if sx % conv.stride_w != 0 {
+                            let oy = if sh == 1 {
+                                sy
+                            } else if sh == 2 {
+                                if (sy & 1) != 0 {
+                                    continue;
+                                }
+                                sy >> 1
+                            } else {
+                                if sy % sh != 0 {
+                                    continue;
+                                }
+                                sy / sh
+                            };
+                            if oy >= out_h {
                                 continue;
                             }
-                            let ox = sx / conv.stride_w;
-                            if ox >= out_w {
-                                continue;
+                            let w_ky_off = (w_ic_off + ky * 3) * out_c;
+                            let out_y_off = oy * out_w;
+                            for kx in 0..3usize {
+                                let Some(sx) = ix_pad.checked_sub(kx) else {
+                                    continue;
+                                };
+                                let ox = if sw == 1 {
+                                    sx
+                                } else if sw == 2 {
+                                    if (sx & 1) != 0 {
+                                        continue;
+                                    }
+                                    sx >> 1
+                                } else {
+                                    if sx % sw != 0 {
+                                        continue;
+                                    }
+                                    sx / sw
+                                };
+                                if ox >= out_w {
+                                    continue;
+                                }
+                                let w_off = w_ky_off + kx * out_c;
+                                let w_slice = &conv.weight_scatter_i8[w_off..w_off + out_c];
+                                let dst_off = (out_y_off + ox) * out_c;
+                                let dst = &mut cur_hwc[dst_off..dst_off + out_c];
+                                simd_add_i8_to_i32(dst, w_slice);
                             }
-                            let w_off = w_ky_off + kx * out_c;
-                            let w_slice = &conv.weight_scatter_i8[w_off..w_off + out_c];
-                            let dst_off = (out_y_off + ox) * out_c;
-                            let dst = &mut cur_hwc[dst_off..dst_off + out_c];
-                            simd_add_i8_to_i32(dst, w_slice);
                         }
                     }
                 }
             }
-        }
 
-        let mut step_spikes = vec![0u8; out_len];
-        for oy in 0..out_h {
-            for ox in 0..out_w {
-                let spatial_idx = oy * out_w + ox;
-                let cell = &cur_hwc[spatial_idx * out_c..(spatial_idx + 1) * out_c];
-                for oc in 0..out_c {
-                    let idx = oc * out_hw + spatial_idx;
-                    let v = mul_leak_q12(mem[idx], leak_q12).saturating_add(cell[oc]);
-                    let th = conv.theta_i32[oc];
-                    if v >= th {
-                        step_spikes[idx] = 1;
-                        mem[idx] = v - th;
-                    } else {
-                        mem[idx] = v;
+            let mut step_spikes = vec![0u8; out_len];
+            for oy in 0..out_h {
+                for ox in 0..out_w {
+                    let spatial_idx = oy * out_w + ox;
+                    let cell_cur = &cur_hwc[spatial_idx * out_c..(spatial_idx + 1) * out_c];
+                    for oc in 0..out_c {
+                        let idx = oc * out_hw + spatial_idx;
+                        let v = mul_leak_q12(mem[idx], leak_q12).saturating_add(cell_cur[oc]);
+                        let th = conv.theta_i32[oc];
+                        if v >= th {
+                            step_spikes[idx] = 1;
+                            mem[idx] = v - th;
+                        } else {
+                            mem[idx] = v;
+                        }
                     }
                 }
             }
+            seq_out.push(step_spikes);
         }
-        seq_out.push(step_spikes);
-    }
+    });
 
     (seq_out, out_h, out_w)
 }

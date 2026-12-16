@@ -177,6 +177,7 @@ export class SynapseSnnV2Engine {
   private bridge: SnnOcrNativeBridge | null = null;
   private accelerator: SnnAcceleratorManager | null = null;
   private weightsPath: string | null = null;
+  private mathWeightsPath: string | null | undefined = undefined;
   private kordocPromise: Promise<KordocModule | null> | null = null;
 
   private readonly koreanMode: boolean;
@@ -261,6 +262,50 @@ export class SynapseSnnV2Engine {
       });
     }
     return { bridge: this.bridge, accel: this.accelerator, weightsPath: this.weightsPath };
+  }
+
+  /** 순수 Rust 2D 수식·기호 인식기(`synapse_math_symbol_v1.snnmath`, 0.38 MiB) 경로 지연 탐색 */
+  private resolveMathWeightsPath(): string | null {
+    if (this.mathWeightsPath !== undefined) return this.mathWeightsPath;
+    const candidates = (SNN_OCR_CONFIG as { MATH_WEIGHTS_CANDIDATES?: readonly string[] })
+      .MATH_WEIGHTS_CANDIDATES ?? [
+      "D:\\synapse\\optic\\native-ocr\\weights\\synapse_math_symbol_v1.snnmath",
+      "native-ocr/weights/synapse_math_symbol_v1.snnmath",
+      "weights/synapse_math_symbol_v1.snnmath",
+    ];
+    this.mathWeightsPath = candidates.find((p) => existsSync(p)) ?? null;
+    return this.mathWeightsPath;
+  }
+
+  /** 저신뢰 단일 기호/수식 블록을 순수 Rust 2D 수식 SNN(`snn_math_symbol`)으로 인라인 보강 */
+  private tryRefineMathSymbolBlock(
+    bridge: SnnOcrNativeBridge,
+    img: RawGrayscaleImage,
+    bbox: { readonly x: number; readonly y: number; readonly width: number; readonly height: number },
+    text: string,
+    confidenceMargin: number
+  ): string {
+    const mathPath = this.resolveMathWeightsPath();
+    if (!mathPath) return text;
+    const isShortSymbolBox =
+      text.length <= 3 &&
+      confidenceMargin < 2.2 &&
+      bbox.height >= 12 &&
+      bbox.width >= 10 &&
+      bbox.width <= bbox.height * 2.2;
+    if (!isShortSymbolBox) return text;
+
+    const sub = cropGrayscaleRegion(img, bbox.x, bbox.y, bbox.width, bbox.height);
+    if (!sub) return text;
+    try {
+      const pred = bridge.classifyMathSymbol(mathPath, sub);
+      if (pred.probability >= 0.72 && pred.label && pred.label.trim().length > 0) {
+        return pred.label.trim();
+      }
+    } catch {
+      // 개별 수식 패치 분류 실패 시 기본 SNN 출력 유지
+    }
+    return text;
   }
 
   /**
@@ -570,7 +615,14 @@ export class SynapseSnnV2Engine {
           if (html) chunks.push(html);
           continue;
         }
-        const text = (blk.text ?? "").trim();
+        const rawText = (blk.text ?? "").trim();
+        const text = this.tryRefineMathSymbolBlock(
+          bridge,
+          img,
+          blk.bbox,
+          rawText,
+          blk.confidenceMargin ?? 0
+        );
         if (canStripScanChrome && text.length <= 46 && blk.bbox.height <= medBlkH * 1.18) {
           const isTopEdge =
             bi === 0 &&

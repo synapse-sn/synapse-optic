@@ -28,9 +28,10 @@ use std::slice;
 use std::time::Instant;
 
 use config::{
-    DEFAULT_TIME_STEPS, LINE_CROP_INK_THRESHOLD, LINE_CROP_MIN_PAD_X, LINE_CROP_MIN_PAD_Y,
-    LINE_CROP_PAD_X_RATIO, LINE_CROP_PAD_Y_RATIO, MATH_FEAT_DIM, MAX_IMAGE_DIM, MAX_IMAGE_PIXELS,
-    OTHER_CHARS, OTHER_OFFSET, RETINA_LOCAL_BG_MIN, RPI_DEFAULT_MAX_THREADS,
+    DEFAULT_TIME_STEPS, DESKTOP_DEFAULT_MAX_THREADS, LINE_CROP_INK_THRESHOLD,
+    LINE_CROP_MIN_PAD_X, LINE_CROP_MIN_PAD_Y, LINE_CROP_PAD_X_RATIO, LINE_CROP_PAD_Y_RATIO,
+    MATH_FEAT_DIM, MAX_IMAGE_DIM, MAX_IMAGE_PIXELS, OTHER_CHARS, OTHER_OFFSET, RETINA_LOCAL_BG_MIN,
+    RPI_DEFAULT_MAX_THREADS,
 };
 use retina_inkcoder::encode_retina_spikes;
 use sdsa_recognizer::SnnOcrModel;
@@ -1122,9 +1123,14 @@ pub fn recognize_page_json_internal(
     requested_threads: usize,
     t0: Instant,
 ) -> String {
+    let default_cap = if cfg!(any(target_arch = "arm", target_arch = "aarch64")) {
+        RPI_DEFAULT_MAX_THREADS
+    } else {
+        DESKTOP_DEFAULT_MAX_THREADS
+    };
     let worker_count = if requested_threads == 0 {
         std::thread::available_parallelism()
-            .map(|n| n.get().min(RPI_DEFAULT_MAX_THREADS))
+            .map(|n| n.get().min(default_cap))
             .unwrap_or(2)
     } else {
         requested_threads.clamp(1, 16)
@@ -1193,22 +1199,37 @@ pub fn recognize_page_json_internal(
     let flat_cell_results: Vec<(String, f32, f32)> = if worker_count <= 1 || flat_cell_bboxes.len() < 4 {
         flat_cell_bboxes.iter().map(|&b| recognize_one_cell(b)).collect()
     } else {
-        let chunk_sz = flat_cell_bboxes.len().div_ceil(worker_count);
-        let mut results = Vec::with_capacity(flat_cell_bboxes.len());
-        std::thread::scope(|scope| {
-            let mut handles = Vec::new();
-            for chunk in flat_cell_bboxes.chunks(chunk_sz) {
+        // AtomicUsize 동적 Work-Stealing (긴 셀 1개가 전체 워커를 지연시키는 Straggler 제거)
+        let cursor = std::sync::atomic::AtomicUsize::new(0);
+        let n = flat_cell_bboxes.len();
+        let workers = worker_count.min(n);
+        let per_worker: Vec<Vec<(usize, (String, f32, f32))>> = std::thread::scope(|scope| {
+            let mut handles = Vec::with_capacity(workers);
+            for _ in 0..workers {
+                let cursor_ref = &cursor;
+                let f_ref = &recognize_one_cell;
+                let bboxes_ref = &flat_cell_bboxes;
                 handles.push(scope.spawn(move || {
-                    chunk.iter().map(|&b| recognize_one_cell(b)).collect::<Vec<_>>()
+                    let mut local = Vec::new();
+                    loop {
+                        let idx = cursor_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                        if idx >= n {
+                            break;
+                        }
+                        local.push((idx, f_ref(bboxes_ref[idx])));
+                    }
+                    local
                 }));
             }
-            for h_join in handles {
-                if let Ok(part) = h_join.join() {
-                    results.extend(part);
-                }
-            }
+            handles.into_iter().filter_map(|h| h.join().ok()).collect()
         });
-        results
+        let mut ordered: Vec<Option<(String, f32, f32)>> = vec![None; n];
+        for part in per_worker {
+            for (idx, val) in part {
+                ordered[idx] = Some(val);
+            }
+        }
+        ordered.into_iter().flatten().collect()
     };
 
     // 2) 비-표 본문 블록 추론 (다줄 뭉침 블록 정밀 분리 + `std::thread::scope` 멀티스레드 병렬 실행)
@@ -1261,22 +1282,37 @@ pub fn recognize_page_json_internal(
     let block_results: Vec<(String, f32, f32)> = if worker_count <= 1 || layout.blocks.len() < 4 {
         layout.blocks.iter().map(recognize_one_block).collect()
     } else {
-        let chunk_sz = layout.blocks.len().div_ceil(worker_count);
-        let mut results = Vec::with_capacity(layout.blocks.len());
-        std::thread::scope(|scope| {
-            let mut handles = Vec::new();
-            for chunk in layout.blocks.chunks(chunk_sz) {
+        // AtomicUsize 동적 Work-Stealing (긴 문단/다줄 블록 Straggler 제거)
+        let cursor = std::sync::atomic::AtomicUsize::new(0);
+        let n = layout.blocks.len();
+        let workers = worker_count.min(n);
+        let per_worker: Vec<Vec<(usize, (String, f32, f32))>> = std::thread::scope(|scope| {
+            let mut handles = Vec::with_capacity(workers);
+            for _ in 0..workers {
+                let cursor_ref = &cursor;
+                let f_ref = &recognize_one_block;
+                let blocks_ref = &layout.blocks;
                 handles.push(scope.spawn(move || {
-                    chunk.iter().map(recognize_one_block).collect::<Vec<_>>()
+                    let mut local = Vec::new();
+                    loop {
+                        let idx = cursor_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                        if idx >= n {
+                            break;
+                        }
+                        local.push((idx, f_ref(&blocks_ref[idx])));
+                    }
+                    local
                 }));
             }
-            for h_join in handles {
-                if let Ok(part) = h_join.join() {
-                    results.extend(part);
-                }
-            }
+            handles.into_iter().filter_map(|h| h.join().ok()).collect()
         });
-        results
+        let mut ordered: Vec<Option<(String, f32, f32)>> = vec![None; n];
+        for part in per_worker {
+            for (idx, val) in part {
+                ordered[idx] = Some(val);
+            }
+        }
+        ordered.into_iter().flatten().collect()
     };
 
     let mut s = String::with_capacity(8192);

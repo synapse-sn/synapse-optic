@@ -1,7 +1,7 @@
 {
   "name": "synapse-optic",
-  "version": "0.0.1",
-  "description": "Synapse SNN-OCR v6.1: 89.35 MiB 순수 정수(0B FP32 · Zero-ONNX) 한국어 스파이킹 신경망 문서 OCR 엔진",
+  "version": "0.7.0",
+  "description": "Synapse SNN-OCR v6.1: 89.35 MiB Zero-FP32 Zero-ONNX Korean Spiking Neural Network OCR Engine (Standalone CLI)",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -24,7 +24,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/synapse-sn/synapse-optic.git"
+    "url": "git+https://github.com/minseokk77/synapse-kit.git",
+    "directory": "optic"
   },
   "keywords": [
     "browser",

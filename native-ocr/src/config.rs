@@ -144,6 +144,7 @@ pub const RPI_EARLY_EXIT_STEPS: usize = 2;
 pub const RPI_EARLY_EXIT_CONF_MARGIN: f32 = 2.65;
 pub const RPI_EARLY_EXIT_MIN_MARGIN: f32 = 1.15;
 pub const RPI_DEFAULT_MAX_THREADS: usize = 3;
+pub const DESKTOP_DEFAULT_MAX_THREADS: usize = 8;
 pub const RPI_MAX_PAGE_LONG_EDGE_PX: usize = 1680;
 
 /// 3선 표(가로선 전용 무세로선 표) 여백 열 추론 상수
