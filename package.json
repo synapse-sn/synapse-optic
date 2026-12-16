@@ -1,6 +1,6 @@
 {
   "name": "synapse-optic",
-  "version": "0.7.0",
+  "version": "0.0.2",
   "description": "Synapse SNN-OCR v6.1: 89.35 MiB Zero-FP32 Zero-ONNX Korean Spiking Neural Network OCR Engine (Standalone CLI)",
   "type": "module",
   "main": "dist/index.js",
@@ -17,24 +17,25 @@
     "optic-ocr": "./cli.ts"
   },
   "scripts": {
-    "build": "bun build index.ts --outfile dist/index.js --target bun --external kordoc --external onnxruntime-node --external sharp && tsc -p tsconfig.build.json",
+    "build": "bun build index.ts --outfile dist/index.js --target bun --external kordoc && tsc -p tsconfig.build.json",
     "build:cli": "bun run scripts/build_cli.ts",
     "prepublishOnly": "bun run build",
     "test": "bun test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/minseokk77/synapse-kit.git",
+    "url": "git+https://github.com/synapse-sn/synapse-optic.git",
     "directory": "optic"
   },
   "keywords": [
-    "browser",
-    "cdp",
-    "a11y",
-    "accessibility",
-    "ai-agent",
-    "optic",
-    "synapse-kit",
+    "snn",
+    "ocr",
+    "korean-ocr",
+    "zero-onnx",
+    "zero-fp32",
+    "spiking-neural-network",
+    "rust",
+    "synapse-optic",
     "bun"
   ],
   "author": "Vesper",
@@ -42,8 +43,6 @@
   "devDependencies": {
     "@types/node": "^22.8.7",
     "kordoc": "^4.25.24",
-    "onnxruntime-node": "^1.31.1",
-    "sharp": "^0.35.5",
     "typescript": "^5.6.3"
   }
 }
